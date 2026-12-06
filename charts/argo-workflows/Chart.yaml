@@ -1,0 +1,17 @@
+apiVersion: v2
+name: argo-workflows
+description: A Helm chart with Argo Workflows as a subchart
+type: application
+version: 0.1.0
+appVersion: "v4.1.7"
+maintainers:
+  - name: komailo
+    url: https://github.com/komailo/helm-charts
+sources:
+  - https://github.com/komailo/helm-charts
+  - https://github.com/argoproj/argo-workflows
+dependencies:
+  - name: argo-workflows
+    version: "2.0.20"
+    repository: https://argoproj.github.io/argo-helm
+    condition: argo-workflows.enabled
