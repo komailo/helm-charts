@@ -1,4 +1,22 @@
 cloudflare-tunnel-remote:
+  enabled: true
+  cloudflare:
+    tunnel_token: ""
+    # Use a Secret in the release namespace with a tunnelToken data key.
+    # When set, the chart skips creating the token Secret.
+    existingSecret: ""
   image:
     repository: docker.io/cloudflare/cloudflared
     tag: 2026.9.3@sha256:072c067d25ccbe61d46e18f0d0723255f2bb5304f7317caa95b27031520ff92c
+    pullPolicy: IfNotPresent
+  replicaCount: 2
+  nameOverride: ""
+  fullnameOverride: ""
+  serviceAccount:
+    annotations: {}
+  podAnnotations: {}
+  podLabels: {}
+
+esm:
+  enabled: true
+  SimpleSecrets: []
