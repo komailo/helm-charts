@@ -1,0 +1,57 @@
+{{/* Adapted from Cloudflare's cloudflare-tunnel-remote 0.1.2. */}}
+{{- $config := index .Values "cloudflare-tunnel-remote" -}}
+{{- if $config.enabled -}}
+{{- $name := include "cloudflare-tunnel-remote.fullname" . -}}
+{{- $annotations := $config.podAnnotations | default dict -}}
+{{- if not $config.cloudflare.existingSecret -}}
+{{- $annotations = merge (dict "checksum/secret" ($config.cloudflare.tunnel_token | default "" | toString | sha256sum)) $annotations -}}
+{{- end -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ $name }}
+  labels:
+    {{- include "cloudflare-tunnel-remote.labels" . | nindent 4 }}
+spec:
+  replicas: {{ $config.replicaCount }}
+  selector:
+    matchLabels:
+      pod: cloudflared
+  template:
+    metadata:
+      {{- with $annotations }}
+      annotations:
+        {{- toYaml . | nindent 8 }}
+      {{- end }}
+      labels:
+        pod: cloudflared
+        {{- with $config.podLabels }}
+        {{- toYaml . | nindent 8 }}
+        {{- end }}
+    spec:
+      serviceAccountName: {{ $name }}
+      containers:
+        - name: cloudflared
+          image: {{ printf "%s:%s" $config.image.repository ($config.image.tag | default "latest") | quote }}
+          imagePullPolicy: {{ $config.image.pullPolicy }}
+          command:
+            - cloudflared
+            - tunnel
+            - --no-autoupdate
+            - --metrics
+            - 0.0.0.0:2000
+            - run
+          env:
+            - name: TUNNEL_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: {{ $config.cloudflare.existingSecret | default $name | quote }}
+                  key: tunnelToken
+          livenessProbe:
+            httpGet:
+              path: /ready
+              port: 2000
+            failureThreshold: 1
+            initialDelaySeconds: 10
+            periodSeconds: 10
+{{- end }}
