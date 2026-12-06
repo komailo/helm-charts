@@ -2114,6 +2114,25 @@ entries:
     version: 0.1.0
   metallb:
   - apiVersion: v2
+    created: "2026-12-06T01:18:18.810346925Z"
+    dependencies:
+    - alias: metallb
+      condition: metallb.enabled
+      name: metallb
+      repository: https://metallb.github.io/metallb
+      version: 0.16.2
+    description: A Helm chart with metallb as sub chart and configs
+    digest: 8aaee3cb56cbb85bccb4a5343c74aa8cca151c90f1bedb62b28ceec3b6142890
+    maintainers:
+    - name: komailo
+      url: https://github.com/komailo/helm-charts
+    name: metallb
+    sources:
+    - https://github.com/komailo/helm-charts
+    urls:
+    - https://github.com/komailo/helm-charts/releases/download/metallb-1.2.5/metallb-1.2.5.tgz
+    version: 1.2.5
+  - apiVersion: v2
     created: "2026-09-02T01:55:35.962446421Z"
     dependencies:
     - alias: metallb
@@ -2597,4 +2616,4 @@ entries:
     urls:
     - https://github.com/komailo/helm-charts/releases/download/whoami-0.1.0/whoami-0.1.0.tgz
     version: 0.1.0
-generated: "2026-10-25T02:26:27.98155741Z"
+generated: "2026-12-06T01:18:18.810465891Z"
