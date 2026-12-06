@@ -603,6 +603,28 @@ entries:
     version: 0.1.0
   cloudflare-tunnel-remote:
   - apiVersion: v2
+    appVersion: 2026.9.3
+    created: "2026-12-06T06:32:00.295417192Z"
+    dependencies:
+    - alias: esm
+      condition: esm.enabled
+      name: external-secrets-manager
+      repository: https://komailo.github.io/helm-charts
+      version: 1.3.0
+    description: Deploy a remotely managed Cloudflare Tunnel
+    digest: 4152e1237c6cafa76d20cae6e820b0854fdd2bf3aea7ff769991df463dcebd45
+    maintainers:
+    - name: komailo
+      url: https://github.com/komailo/helm-charts
+    name: cloudflare-tunnel-remote
+    sources:
+    - https://github.com/komailo/helm-charts
+    - https://github.com/cloudflare/helm-charts
+    type: application
+    urls:
+    - https://github.com/komailo/helm-charts/releases/download/cloudflare-tunnel-remote-1.4.0/cloudflare-tunnel-remote-1.4.0.tgz
+    version: 1.4.0
+  - apiVersion: v2
     created: "2026-10-04T01:06:59.625593742Z"
     dependencies:
     - alias: cloudflare-tunnel-remote
@@ -2736,4 +2758,4 @@ entries:
     urls:
     - https://github.com/komailo/helm-charts/releases/download/whoami-0.1.0/whoami-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-06T06:28:04.279154095Z"
+generated: "2026-12-06T06:32:00.295649138Z"
