@@ -1,0 +1,18 @@
+apiVersion: v2
+name: argocd
+description: A Helm chart with Argo CD as a subchart
+type: application
+version: 0.1.0
+appVersion: "v3.4.5"
+maintainers:
+  - name: komailo
+    url: https://github.com/komailo/helm-charts
+sources:
+  - https://github.com/komailo/helm-charts
+  - https://github.com/argoproj/argo-cd
+dependencies:
+  - name: argo-cd
+    version: "10.1.3"
+    repository: https://argoproj.github.io/argo-helm
+    alias: argocd
+    condition: argocd.enabled
