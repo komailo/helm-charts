@@ -1,0 +1,10 @@
+apiVersion: v2
+name: apps-on-a-cluster
+description: Renders Argo CD Applications for a single target cluster
+type: application
+version: 0.2.0
+maintainers:
+  - name: komailo
+    url: https://github.com/komailo/helm-charts
+sources:
+  - https://github.com/komailo/helm-charts

@@ -1,0 +1,18 @@
+# Apps on a cluster
+
+This chart renders Argo CD Applications for one destination cluster. Install or render it in the Argo CD namespace.
+
+| Value | Purpose |
+| --- | --- |
+| `clusterApps` | Application definitions. The default empty list renders no Applications. |
+| `clusterName` | Name of the registered Argo CD destination cluster. Set it when you supply Applications. |
+| `helmValuesRepoUrl` | Git repository with cluster overrides under `infra/helm-values/`. For AVP applications, use an HTTPS GitHub repository URL. |
+| `argocdManifestRepoUrl` | Git source for charts under `charts/` when an application entry omits `chartRepoUrl`. |
+
+Pass the cluster registry values and set the destination name when you render the chart.
+
+```sh
+helm template cluster-charts-example ./charts/apps-on-a-cluster \
+  --namespace argocd --set-string clusterName=example \
+  --values /path/to/cluster-example.yaml
+```
