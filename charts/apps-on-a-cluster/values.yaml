@@ -1,4 +1,6 @@
 clusterApps: []
 clusterName: ""
+app:
+  appChartRepoUrl: ""
 helmValuesRepoUrl: ""
 argocdManifestRepoUrl: ""

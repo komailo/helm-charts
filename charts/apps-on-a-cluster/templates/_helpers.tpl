@@ -29,7 +29,7 @@
 
 {/* Generate ArgoCD Application Name, this includes the chart name and cluster name for sure */}}
 {{- define "mychart.generate-argocd-app-name" -}}
-{{- if and (.app.name) (eq .app.chartRepoUrl "oci://ghcr.io/komailo/helm/app-chart") -}}
+{{- if and .app.name .Values.app.appChartRepoUrl (eq .app.chartRepoUrl .Values.app.appChartRepoUrl) -}}
 {{ .app.name }}-{{ .Values.clusterName }}
 {{- else if and (.app.chart) (.app.name) -}}
 {{ .app.chart }}-{{ .app.name }}-{{ .Values.clusterName }}
@@ -42,7 +42,7 @@
 
  /* Generate the root dir that should be used in helm-values */}}
 {{- define "mychart.generate-helm-values-reference" -}}
-{{- if eq .app.chartRepoUrl "oci://ghcr.io/komailo/helm/app-chart" -}}
+{{- if and .Values.app.appChartRepoUrl (eq .app.chartRepoUrl .Values.app.appChartRepoUrl) -}}
 infra/helm-values/app-chart/{{ .app.name }}
 {{- else if and .app.chartRepoUrl (hasPrefix "oci://" .app.chartRepoUrl) -}}
 infra/helm-values/{{ .app.name }}

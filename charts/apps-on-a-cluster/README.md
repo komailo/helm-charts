@@ -6,6 +6,7 @@ This chart renders Argo CD Applications for one destination cluster. Install or 
 | --- | --- |
 | `clusterApps` | Application definitions. The default empty list renders no Applications. |
 | `clusterName` | Name of the registered Argo CD destination cluster. Set it when you supply Applications. |
+| `app.appChartRepoUrl` | OCI URL that selects app-chart naming and the `infra/helm-values/app-chart/` directory. |
 | `helmValuesRepoUrl` | Git repository with cluster overrides under `infra/helm-values/`. For AVP applications, use an HTTPS GitHub repository URL. |
 | `argocdManifestRepoUrl` | Git source for charts under `charts/` when an application entry omits `chartRepoUrl`. |
 
