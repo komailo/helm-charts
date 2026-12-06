@@ -2270,6 +2270,25 @@ entries:
     version: 0.1.0
   traefik:
   - apiVersion: v2
+    created: "2026-12-06T02:04:11.784098345Z"
+    dependencies:
+    - condition: traefik.enabled
+      name: traefik
+      repository: oci://ghcr.io/traefik/helm
+      version: 43.1.0
+    description: A Helm chart with traefik as subchart
+    digest: ad2e66802e373c069a372bb8eed19f74f7f1abea5cb62d8091f6329f5a84d9b5
+    maintainers:
+    - name: komailo
+      url: https://github.com/komailo/helm-charts
+    name: traefik
+    sources:
+    - https://github.com/komailo/helm-charts
+    type: application
+    urls:
+    - https://github.com/komailo/helm-charts/releases/download/traefik-7.0.0/traefik-7.0.0.tgz
+    version: 7.0.0
+  - apiVersion: v2
     created: "2026-12-06T01:20:02.430566836Z"
     dependencies:
     - condition: traefik.enabled
@@ -2657,4 +2676,4 @@ entries:
     urls:
     - https://github.com/komailo/helm-charts/releases/download/whoami-0.1.0/whoami-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-06T01:21:31.670582072Z"
+generated: "2026-12-06T02:04:11.784269762Z"
