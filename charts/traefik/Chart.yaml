@@ -2,7 +2,7 @@ apiVersion: v2
 name: traefik
 description: A Helm chart with traefik as subchart
 type: application
-version: 6.0.0
+version: 7.0.0
 
 maintainers:
   - name: komailo
@@ -11,6 +11,6 @@ sources:
   - https://github.com/komailo/helm-charts
 dependencies:
   - name: traefik
-    version: "42.3.1"
+    version: "43.1.0"
     repository: oci://ghcr.io/traefik/helm
     condition: traefik.enabled
