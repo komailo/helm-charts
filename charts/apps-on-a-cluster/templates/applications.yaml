@@ -1,0 +1,5 @@
+{{- $clusterApps := .Values.clusterApps }}
+{{- $Values := .Values }}
+{{- range $app := $clusterApps }}
+{{- include "mychart.ApplicationTemplate" (dict "app" $app "Values" $Values) }}
+{{- end }}
