@@ -42,12 +42,13 @@
 
  /* Generate the root dir that should be used in helm-values */}}
 {{- define "mychart.generate-helm-values-reference" -}}
+{{- $valuesPath := trimAll "/" .Values.helmValuesPath -}}
 {{- if and .Values.app.appChartRepoUrl (eq .app.chartRepoUrl .Values.app.appChartRepoUrl) -}}
-infra/helm-values/app-chart/{{ .app.name }}
+{{- list $valuesPath "app-chart" .app.name | compact | join "/" -}}
 {{- else if and .app.chartRepoUrl (hasPrefix "oci://" .app.chartRepoUrl) -}}
-infra/helm-values/{{ .app.name }}
+{{- list $valuesPath .app.name | compact | join "/" -}}
 {{- else -}}
-infra/helm-values/{{ .app.chart }}
+{{- list $valuesPath .app.chart | compact | join "/" -}}
 {{- end -}}
 {{- end -}}
 

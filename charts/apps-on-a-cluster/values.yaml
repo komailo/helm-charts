@@ -3,4 +3,5 @@ clusterName: ""
 app:
   appChartRepoUrl: ""
 helmValuesRepoUrl: ""
+helmValuesPath: ""
 argocdManifestRepoUrl: ""
