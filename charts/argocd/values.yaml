@@ -1,2 +1,4 @@
 argocd:
   enabled: true
+
+extraManifests: []
