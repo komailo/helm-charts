@@ -29,6 +29,21 @@ entries:
     urls:
     - https://github.com/komailo/helm-charts/releases/download/app-chart-0.1.0/app-chart-0.1.0.tgz
     version: 0.1.0
+  apps-on-a-cluster:
+  - apiVersion: v2
+    created: "2026-12-06T05:08:47.445164236Z"
+    description: Renders Argo CD Applications for a single target cluster
+    digest: 2d509c304b21b914e15e2cb18d01bb909c73ba29f77400a26dbafb4f80d93679
+    maintainers:
+    - name: komailo
+      url: https://github.com/komailo/helm-charts
+    name: apps-on-a-cluster
+    sources:
+    - https://github.com/komailo/helm-charts
+    type: application
+    urls:
+    - https://github.com/komailo/helm-charts/releases/download/apps-on-a-cluster-0.2.0/apps-on-a-cluster-0.2.0.tgz
+    version: 0.2.0
   argocd-avp-secrets:
   - apiVersion: v2
     created: "2026-09-04T04:24:32.203194515Z"
@@ -2676,4 +2691,4 @@ entries:
     urls:
     - https://github.com/komailo/helm-charts/releases/download/whoami-0.1.0/whoami-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-06T02:04:11.784269762Z"
+generated: "2026-12-06T05:08:47.445509766Z"
