@@ -44,6 +44,28 @@ entries:
     urls:
     - https://github.com/komailo/helm-charts/releases/download/apps-on-a-cluster-0.2.0/apps-on-a-cluster-0.2.0.tgz
     version: 0.2.0
+  argo-workflows:
+  - apiVersion: v2
+    appVersion: v4.1.7
+    created: "2026-12-06T06:18:01.334378144Z"
+    dependencies:
+    - condition: argo-workflows.enabled
+      name: argo-workflows
+      repository: https://argoproj.github.io/argo-helm
+      version: 2.0.20
+    description: A Helm chart with Argo Workflows as a subchart
+    digest: ede41482a52382ab7d50f805bc718a75a2a3bdd78daf57f88543f712e7f511ff
+    maintainers:
+    - name: komailo
+      url: https://github.com/komailo/helm-charts
+    name: argo-workflows
+    sources:
+    - https://github.com/komailo/helm-charts
+    - https://github.com/argoproj/argo-workflows
+    type: application
+    urls:
+    - https://github.com/komailo/helm-charts/releases/download/argo-workflows-0.1.0/argo-workflows-0.1.0.tgz
+    version: 0.1.0
   argocd-avp-secrets:
   - apiVersion: v2
     created: "2026-09-04T04:24:32.203194515Z"
@@ -2691,4 +2713,4 @@ entries:
     urls:
     - https://github.com/komailo/helm-charts/releases/download/whoami-0.1.0/whoami-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-06T05:08:47.445509766Z"
+generated: "2026-12-06T06:18:01.334496603Z"
