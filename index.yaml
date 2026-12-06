@@ -2246,6 +2246,28 @@ entries:
     urls:
     - https://github.com/komailo/helm-charts/releases/download/metallb-0.1.0/metallb-0.1.0.tgz
     version: 0.1.0
+  sops-secrets-operator:
+  - apiVersion: v2
+    appVersion: 0.22.5
+    created: "2026-12-06T01:21:31.670407847Z"
+    dependencies:
+    - condition: sops-secrets-operator.enabled
+      name: sops-secrets-operator
+      repository: https://isindir.github.io/sops-secrets-operator/
+      version: 0.30.2
+    description: A Helm chart with SOPS Secrets Operator as a subchart
+    digest: b41bb3cdf8e0c58b5955d97a1addd246ef8ca873ff814ce9afb12f15b7ab99ac
+    maintainers:
+    - name: komailo
+      url: https://github.com/komailo/helm-charts
+    name: sops-secrets-operator
+    sources:
+    - https://github.com/komailo/helm-charts
+    - https://github.com/isindir/sops-secrets-operator
+    type: application
+    urls:
+    - https://github.com/komailo/helm-charts/releases/download/sops-secrets-operator-0.1.0/sops-secrets-operator-0.1.0.tgz
+    version: 0.1.0
   traefik:
   - apiVersion: v2
     created: "2026-12-06T01:20:02.430566836Z"
@@ -2635,4 +2657,4 @@ entries:
     urls:
     - https://github.com/komailo/helm-charts/releases/download/whoami-0.1.0/whoami-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-06T01:20:02.430763516Z"
+generated: "2026-12-06T01:21:31.670582072Z"
