@@ -1,2 +1,5 @@
 argo-workflows:
   enabled: true
+
+esm:
+  enabled: true
