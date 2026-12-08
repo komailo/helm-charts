@@ -2,7 +2,7 @@ apiVersion: v2
 name: argo-workflows
 description: A Helm chart with Argo Workflows as a subchart
 type: application
-version: 0.1.1
+version: 0.1.2
 appVersion: "v4.1.7"
 maintainers:
   - name: komailo
@@ -12,7 +12,7 @@ sources:
   - https://github.com/argoproj/argo-workflows
 dependencies:
   - name: argo-workflows
-    version: "2.0.20"
+    version: "2.0.21"
     repository: https://argoproj.github.io/argo-helm
     condition: argo-workflows.enabled
   - name: external-secrets-manager
