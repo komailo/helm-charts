@@ -121,6 +121,28 @@ entries:
   argocd:
   - apiVersion: v2
     appVersion: v3.4.5
+    created: "2026-12-10T11:12:33.580261748Z"
+    dependencies:
+    - alias: argocd
+      condition: argocd.enabled
+      name: argo-cd
+      repository: https://argoproj.github.io/argo-helm
+      version: 10.20.9
+    description: A Helm chart with Argo CD as a subchart
+    digest: 16d8246ab93d4321df2f6d90de8b2bb8f71ce349502cc07ca0e8eaac040f14ef
+    maintainers:
+    - name: komailo
+      url: https://github.com/komailo/helm-charts
+    name: argocd
+    sources:
+    - https://github.com/komailo/helm-charts
+    - https://github.com/argoproj/argo-cd
+    type: application
+    urls:
+    - https://github.com/komailo/helm-charts/releases/download/argocd-0.3.1/argocd-0.3.1.tgz
+    version: 0.3.1
+  - apiVersion: v2
+    appVersion: v3.4.5
     created: "2026-12-10T02:29:37.286315051Z"
     dependencies:
     - alias: argocd
@@ -2963,4 +2985,4 @@ entries:
     urls:
     - https://github.com/komailo/helm-charts/releases/download/whoami-0.1.0/whoami-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-10T02:29:38.061613188Z"
+generated: "2026-12-10T11:12:33.580391153Z"
