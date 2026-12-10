@@ -2,7 +2,7 @@ apiVersion: v2
 name: cloudflare-tunnel-remote
 description: Deploy a remotely managed Cloudflare Tunnel
 type: application
-version: 1.5.0
+version: 1.6.0
 appVersion: "2026.9.3"
 maintainers:
   - name: komailo
@@ -12,7 +12,7 @@ sources:
   - https://github.com/cloudflare/helm-charts
 dependencies:
   - name: external-secrets-manager
-    version: "1.3.0"
+    version: "1.4.0"
     repository: https://komailo.github.io/helm-charts
     alias: esm
     condition: esm.enabled
