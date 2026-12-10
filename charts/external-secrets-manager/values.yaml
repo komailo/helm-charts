@@ -21,3 +21,12 @@ JsonSecrets:
   #   targetName: app-env
   #   type: Opaque # optional Kubernetes Secret type (omitted if not defined)
   #   # remote value must be a JSON object string (keys become Secret data entries)
+
+SopsSecrets: {}
+  # app-env:
+  #   namespace: my-namespace # optional, defaults to the release namespace
+  #   targetName: app-env # optional, defaults to the map key
+  #   type: Opaque # optional Kubernetes Secret type
+  #   stringData:
+  #     DATABASE_URL: ENC[...] # from spec.secretTemplates[0].stringData in the encrypted SopsSecret
+  #   sops: {} # copy the complete sops metadata from the same encrypted SopsSecret
