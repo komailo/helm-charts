@@ -1798,6 +1798,24 @@ entries:
     version: 1.0.0
   external-secrets-manager:
   - apiVersion: v2
+    created: "2026-12-11T14:35:25.328219091Z"
+    dependencies:
+    - name: common-library
+      repository: https://komailo.github.io/helm-charts
+      version: 0.4.0
+    description: A Helm chart to create ExternalSecret resources
+    digest: 7cfd9835511e78f74858180d4cf097b4fd2990719634fea785ce6f5c19e9a8bb
+    maintainers:
+    - name: komailo
+      url: https://github.com/komailo/helm-charts
+    name: external-secrets-manager
+    sources:
+    - https://github.com/komailo/helm-charts
+    type: application
+    urls:
+    - https://github.com/komailo/helm-charts/releases/download/external-secrets-manager-2.0.0/external-secrets-manager-2.0.0.tgz
+    version: 2.0.0
+  - apiVersion: v2
     created: "2026-12-10T02:13:37.44184718Z"
     dependencies:
     - name: common-library
@@ -3167,4 +3185,4 @@ entries:
     urls:
     - https://github.com/komailo/helm-charts/releases/download/whoami-0.1.0/whoami-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-11T14:23:19.933130914Z"
+generated: "2026-12-11T14:35:25.328491985Z"
