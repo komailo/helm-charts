@@ -1,0 +1,5 @@
+# Provide ciphertext from kubeseal in a map of Secret names to encrypted keys.
+# sealed-secrets-manager:
+#   app-credentials:
+#     api-token: "Ag..."
+{}
