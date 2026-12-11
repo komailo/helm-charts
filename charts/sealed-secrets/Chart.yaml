@@ -3,7 +3,6 @@ name: sealed-secrets
 description: A Helm chart with Bitnami Sealed Secrets as a subchart
 type: application
 version: 0.1.0
-appVersion: "0.41.2"
 maintainers:
   - name: komailo
     url: https://github.com/komailo/helm-charts

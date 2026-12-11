@@ -1,6 +1,6 @@
 # Sealed Secrets
 
-This chart wraps the upstream Sealed Secrets chart `2.22.0` (controller `0.41.2`). The controller reconciles encrypted `SealedSecret` resources into Kubernetes Secrets.
+This chart wraps the upstream Sealed Secrets chart. The controller version comes from the dependency pinned in `Chart.yaml`. The controller reconciles encrypted `SealedSecret` resources into Kubernetes Secrets.
 
 ## Install from this repository
 
@@ -26,4 +26,4 @@ kubeseal --fetch-cert --controller-name sealed-secrets \
 | `sealed-secrets.enabled` | bool | `true` | Include the upstream subchart. |
 | `sealed-secrets.fullnameOverride` | string | `""` | Override the controller name. Pass the same name to `kubeseal --controller-name`. |
 
-Put upstream overrides under `sealed-secrets`. See the [upstream chart documentation](https://github.com/bitnami/sealed-secrets/tree/helm-v2.22.0/helm/sealed-secrets) for all available values.
+Put upstream overrides under `sealed-secrets`. See the [upstream chart documentation](https://github.com/bitnami/sealed-secrets/tree/main/helm/sealed-secrets) for the values reference.
