@@ -74,7 +74,3 @@ helm upgrade --install app-secrets charts/sealed-secrets-manager \
   --namespace apps --create-namespace --values values.yaml
 kubectl --namespace apps wait --for=condition=Synced sealedsecret/app-credentials --timeout=60s
 ```
-
-## Regression check
-
-Run `ruby .scripts/test-sealed-secrets-manager.rb` from the repository root. The check renders standalone and dependency charts with Helm and asserts the registry Secret and legacy output.
