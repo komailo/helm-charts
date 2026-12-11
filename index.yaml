@@ -2697,6 +2697,27 @@ entries:
     urls:
     - https://github.com/komailo/helm-charts/releases/download/metallb-0.1.0/metallb-0.1.0.tgz
     version: 0.1.0
+  sealed-secrets:
+  - apiVersion: v2
+    created: "2026-12-11T14:23:19.932973025Z"
+    dependencies:
+    - condition: sealed-secrets.enabled
+      name: sealed-secrets
+      repository: https://bitnami.github.io/sealed-secrets
+      version: 2.22.0
+    description: A Helm chart with Bitnami Sealed Secrets as a subchart
+    digest: 5e7107b462452bcf50c7b6dadd897aaecf2a1310998c6b644ef9490acef1c0e4
+    maintainers:
+    - name: komailo
+      url: https://github.com/komailo/helm-charts
+    name: sealed-secrets
+    sources:
+    - https://github.com/komailo/helm-charts
+    - https://github.com/bitnami/sealed-secrets
+    type: application
+    urls:
+    - https://github.com/komailo/helm-charts/releases/download/sealed-secrets-0.1.0/sealed-secrets-0.1.0.tgz
+    version: 0.1.0
   sops-secrets-operator:
   - apiVersion: v2
     appVersion: 0.22.5
@@ -3146,4 +3167,4 @@ entries:
     urls:
     - https://github.com/komailo/helm-charts/releases/download/whoami-0.1.0/whoami-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-10T19:08:01.29130171Z"
+generated: "2026-12-11T14:23:19.933130914Z"
