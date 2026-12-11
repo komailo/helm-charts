@@ -2,7 +2,7 @@ apiVersion: v2
 name: sealed-secrets-manager
 description: A Helm chart to create Bitnami SealedSecret resources
 type: application
-version: 0.1.0
+version: 0.2.0
 maintainers:
   - name: komailo
     url: https://github.com/komailo/helm-charts
