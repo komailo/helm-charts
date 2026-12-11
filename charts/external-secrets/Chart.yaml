@@ -2,7 +2,7 @@ apiVersion: v2
 name: external-secrets
 description: A Helm chart with external-secrets as subchart
 type: application
-version: 6.3.0
+version: 6.4.0
 maintainers:
   - name: komailo
     url: https://github.com/komailo/helm-charts
@@ -18,3 +18,6 @@ dependencies:
     repository: https://komailo.github.io/helm-charts
     condition: external-secrets-manager.enabled
     alias: esm
+  - name: sealed-secrets-manager
+    version: "0.1.0"
+    repository: https://komailo.github.io/helm-charts

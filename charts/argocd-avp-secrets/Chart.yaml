@@ -2,7 +2,7 @@ apiVersion: v2
 name: argocd-avp-secrets
 description: A Helm chart for managing external secrets for AVP use in ArgoCD
 type: application
-version: 1.7.0
+version: 1.8.0
 
 maintainers:
   - name: komailo
@@ -16,3 +16,6 @@ dependencies:
     repository: https://komailo.github.io/helm-charts
     condition: external-secrets-manager.enabled
     alias: esm
+  - name: sealed-secrets-manager
+    version: "0.1.0"
+    repository: https://komailo.github.io/helm-charts

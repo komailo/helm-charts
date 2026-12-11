@@ -19,6 +19,7 @@ The upstream install and upgrade hook applies the full Workflow CRDs by default.
 | `argo-workflows.enabled` | bool | `true` | Include the Argo Workflows subchart. |
 | `esm.enabled` | bool | `true` | Include the external-secrets-manager subchart. |
 | `esm.JsonSecrets` | list | unset | Create Kubernetes Secrets from remote JSON objects. |
+| `sealed-secrets-manager` | map | `{}` | Secret names mapped to keys and their [`kubeseal` ciphertext](https://github.com/komailo/helm-charts/tree/main/charts/sealed-secrets-manager). |
 | `argo-workflows.crds.install` | bool | `true` | Install and upgrade the Workflow CRDs. |
 | `argo-workflows.crds.full` | bool | `true` | Install full CRDs with OpenAPI schemas. |
 | `argo-workflows.server.enabled` | bool | `true` | Deploy Argo Server for the UI and API. |
