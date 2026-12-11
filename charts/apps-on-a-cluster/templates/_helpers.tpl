@@ -111,8 +111,7 @@ helm:
   releaseName: {{ include "mychart.helm-release-name" . }}
   valueFiles:
     - values.yaml
-    - values/cluster-{{ .Values.clusterName }}.yaml
-    - values-{{ .Values.clusterName }}.yaml
+    - $values/{{ include "mychart.generate-helm-values-reference" . }}/.common.yaml
     - $values/{{ include "mychart.generate-helm-values-reference" . }}/cluster-{{ .Values.clusterName }}.yaml
   ignoreMissingValueFiles: true
   parameters:
