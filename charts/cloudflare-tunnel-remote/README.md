@@ -40,6 +40,7 @@ If you are migrating from `tunnel_token`, use a new Secret name and wait for the
 | `cloudflare-tunnel-remote.podLabels` | `{}` | Additional connector pod labels. |
 | `esm.enabled` | `true` | Enable the External Secrets Manager dependency. |
 | `esm.SimpleSecrets` | `[]` | ExternalSecret definitions for individual keys. |
+| `sealed-secrets-manager` | `{}` | Secret names mapped to keys and their [`kubeseal` ciphertext](https://github.com/komailo/helm-charts/tree/main/charts/sealed-secrets-manager). |
 
 See the [External Secrets Manager chart](https://github.com/komailo/helm-charts/tree/main/charts/external-secrets-manager) for store and refresh settings.
 

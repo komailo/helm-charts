@@ -2,7 +2,7 @@ apiVersion: v2
 name: cert-manager
 description: A Helm chart with cert-manager as subchart
 type: application
-version: 1.11.0
+version: 1.12.0
 maintainers:
   - name: komailo
     url: https://github.com/komailo/helm-charts
@@ -19,3 +19,6 @@ dependencies:
     repository: https://komailo.github.io/helm-charts
     condition: external-secrets-manager.enabled
     alias: esm
+  - name: sealed-secrets-manager
+    version: "0.1.0"
+    repository: https://komailo.github.io/helm-charts
