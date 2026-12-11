@@ -1,0 +1,16 @@
+apiVersion: v2
+name: sealed-secrets
+description: A Helm chart with Bitnami Sealed Secrets as a subchart
+type: application
+version: 0.1.0
+maintainers:
+  - name: komailo
+    url: https://github.com/komailo/helm-charts
+sources:
+  - https://github.com/komailo/helm-charts
+  - https://github.com/bitnami/sealed-secrets
+dependencies:
+  - name: sealed-secrets
+    version: "2.22.0"
+    repository: https://bitnami.github.io/sealed-secrets
+    condition: sealed-secrets.enabled
