@@ -14,9 +14,8 @@ This chart renders Bitnami `SealedSecret` resources. Install the [Sealed Secrets
 | `secrets[].labels` | map | Empty | Labels on the SealedSecret. |
 | `secrets[].annotations` | map | Empty | Annotations on the SealedSecret, including sealing scope annotations when needed. |
 | `secrets[].template` | map | Empty | Native `spec.template` for the generated Secret. Supports fields such as `type`, `immutable`, `metadata`, and `data`. The controller evaluates expressions in `template.data`. |
-| `sealed-secrets-manager.<name>` | map | Empty | Existing flat form. Maps data keys to ciphertext and uses the release namespace. |
 
-This values file works for a parent chart or a direct install. It creates a registry Secret and an existing flat-form Secret.
+This values file works for a parent chart or a direct install. It creates a registry Secret and an Opaque Secret.
 
 ```yaml
 sealed-secrets-manager:
@@ -27,13 +26,18 @@ sealed-secrets-manager:
         .dockerconfigjson: "Ag..."
       template:
         type: kubernetes.io/dockerconfigjson
-  app-credentials:
-    api-token: "Ag..."
+    - name: app-credentials
+      encryptedData:
+        api-token: "Ag..."
 ```
 
-The list can contain the same name in different namespaces. Each namespace and name pair must be unique across the list and flat form. A flat-form Secret named `secrets` still works when its value is a map. Helm reserves `global` in dependency values.
+The list can contain the same name in different namespaces. Each namespace and name pair must be unique.
 
 Use the target cluster's public sealing certificate. By default, `kubeseal` uses [strict scope](https://github.com/bitnami/sealed-secrets#scopes), which binds each ciphertext value to the rendered name and namespace. Reseal the values if you change either. For a different scope, seal using that scope and set the corresponding annotation on the list entry.
+
+## Upgrade from 0.1.0
+
+Version 0.2.0 requires a `secrets` list. Move each old map key into a list entry's `name`, and place its ciphertext map under `encryptedData`. Keep the same name and namespace to reuse existing strict-scope ciphertext.
 
 ## Add or rotate one key
 
@@ -51,11 +55,11 @@ kubeseal --raw --scope strict --cert sealed-secrets.pem \
   --namespace apps --name app-credentials < /path/to/api-token
 ```
 
-Copy the output into the entry’s `encryptedData.api-token` in `values.yaml`. For the flat form, use `sealed-secrets-manager.app-credentials.api-token`. To rotate the token, replace that value and keep the other ciphertext entries. You need only the public certificate and the new value.
+Copy the output into the entry’s `encryptedData.api-token` in `values.yaml`. To rotate the token, replace that value and keep the other ciphertext entries. You need only the public certificate and the new value.
 
 ## Seal several keys together
 
-Generate a Secret locally and pipe it to `kubeseal`, then copy the entries from `spec.encryptedData` in the output into the list entry’s `encryptedData` or into `sealed-secrets-manager.app-credentials` for the flat form.
+Generate a Secret locally and pipe it to `kubeseal`, then copy the entries from `spec.encryptedData` in the output into the list entry’s `encryptedData`.
 
 ```sh
 kubectl create secret generic app-credentials --namespace apps --dry-run=client \

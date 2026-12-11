@@ -1,0 +1,18 @@
+sealed-secrets-manager:
+  secrets:
+    - name: ghcr-pull-secret
+      encryptedData:
+        .dockerconfigjson: "AgRegistry"
+      template:
+        type: kubernetes.io/dockerconfigjson
+
+    - name: ghcr-pull-secret
+      namespace: monitoring
+      encryptedData:
+        .dockerconfigjson: "AgMonitoringRegistry"
+      template:
+        type: kubernetes.io/dockerconfigjson
+
+    - name: app-credentials
+      encryptedData:
+        api-token: "AgToken"
