@@ -1,25 +1,39 @@
 # Sealed Secrets Manager
 
-This chart renders one Bitnami `SealedSecret` per entry in `values.yaml`. Install the [Sealed Secrets controller and CRD](../sealed-secrets/README.md) in the target cluster first. The controller creates an `Opaque` Kubernetes Secret with the same name and namespace.
+This chart renders Bitnami `SealedSecret` resources. Install the [Sealed Secrets controller and CRD](../sealed-secrets/README.md) in the target cluster first. The controller creates a Kubernetes Secret with the same name and namespace. The default Secret type is `Opaque`.
 
 ## Values
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
-| `sealed-secrets-manager` | map | `{}` | Secret names mapped to Secret data keys and their `kubeseal` ciphertext strings. |
+| `secrets` | list | Empty | Sealed Secrets to create when installing this chart directly. |
+| `sealed-secrets-manager.secrets` | list | Empty | The same list under the dependency name in a parent chart. Standalone installs also accept this path. |
+| `secrets[].name` | string | Required | Name of the SealedSecret and generated Secret. |
+| `secrets[].namespace` | string | Release namespace | Namespace of both resources. Create it before deploying if it differs from the release namespace. |
+| `secrets[].encryptedData` | map | Required | Nonempty map of Secret data keys to nonempty `kubeseal` ciphertext strings. |
+| `secrets[].labels` | map | Empty | Labels on the SealedSecret. |
+| `secrets[].annotations` | map | Empty | Annotations on the SealedSecret, including sealing scope annotations when needed. |
+| `secrets[].template` | map | Empty | Native `spec.template` for the generated Secret. Supports fields such as `type`, `immutable`, `metadata`, and `data`. The controller evaluates expressions in `template.data`. |
+| `sealed-secrets-manager.<name>` | map | Empty | Existing flat form. Maps data keys to ciphertext and uses the release namespace. |
+
+This values file works for a parent chart or a direct install. It creates a registry Secret and an existing flat-form Secret.
 
 ```yaml
 sealed-secrets-manager:
+  secrets:
+    - name: ghcr-pull-secret
+      namespace: gather-hub
+      encryptedData:
+        .dockerconfigjson: "Ag..."
+      template:
+        type: kubernetes.io/dockerconfigjson
   app-credentials:
     api-token: "Ag..."
-    client-secret: "Ag..."
-  backup-credentials:
-    password: "Ag..."
 ```
 
-The same values layout works when `sealed-secrets-manager` is listed as a dependency of a parent chart. Helm reserves the `global` key in dependency values, so use a different Secret name when installing this chart as a dependency.
+The list can contain the same name in different namespaces. Each namespace and name pair must be unique across the list and flat form. A flat-form Secret named `secrets` still works when its value is a map. Helm reserves `global` in dependency values.
 
-Use the target cluster's public sealing certificate and [strict scope](https://github.com/bitnami/sealed-secrets#scopes), the default in `kubeseal`. Strict scope binds ciphertext to the Secret name in the map and the Helm release namespace. Reseal the values if you change either.
+Use the target cluster's public sealing certificate. By default, `kubeseal` uses [strict scope](https://github.com/bitnami/sealed-secrets#scopes), which binds each ciphertext value to the rendered name and namespace. Reseal the values if you change either. For a different scope, seal using that scope and set the corresponding annotation on the list entry.
 
 ## Add or rotate one key
 
@@ -37,11 +51,11 @@ kubeseal --raw --scope strict --cert sealed-secrets.pem \
   --namespace apps --name app-credentials < /path/to/api-token
 ```
 
-Copy the output into `sealed-secrets-manager.app-credentials.api-token` in `values.yaml`. To rotate the token, replace that entry and keep the other ciphertext entries. You need only the public certificate and the new value.
+Copy the output into the entry’s `encryptedData.api-token` in `values.yaml`. For the flat form, use `sealed-secrets-manager.app-credentials.api-token`. To rotate the token, replace that value and keep the other ciphertext entries. You need only the public certificate and the new value.
 
 ## Seal several keys together
 
-Generate a Secret locally and pipe it to `kubeseal`, then copy the entries from `spec.encryptedData` in the output into `sealed-secrets-manager.app-credentials`.
+Generate a Secret locally and pipe it to `kubeseal`, then copy the entries from `spec.encryptedData` in the output into the list entry’s `encryptedData` or into `sealed-secrets-manager.app-credentials` for the flat form.
 
 ```sh
 kubectl create secret generic app-credentials --namespace apps --dry-run=client \
@@ -60,3 +74,7 @@ helm upgrade --install app-secrets charts/sealed-secrets-manager \
   --namespace apps --create-namespace --values values.yaml
 kubectl --namespace apps wait --for=condition=Synced sealedsecret/app-credentials --timeout=60s
 ```
+
+## Regression check
+
+Run `ruby .scripts/test-sealed-secrets-manager.rb` from the repository root. The check renders standalone and dependency charts with Helm and asserts the registry Secret and legacy output.
