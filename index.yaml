@@ -60,6 +60,34 @@ entries:
     version: 0.2.0
   argo-workflows:
   - apiVersion: v2
+    created: "2026-12-12T03:08:21.898082259Z"
+    dependencies:
+    - condition: argo-workflows.enabled
+      name: argo-workflows
+      repository: https://argoproj.github.io/argo-helm
+      version: 2.0.21
+    - alias: esm
+      condition: esm.enabled
+      name: external-secrets-manager
+      repository: https://komailo.github.io/helm-charts
+      version: 2.0.0
+    - name: sealed-secrets-manager
+      repository: https://komailo.github.io/helm-charts
+      version: 0.2.0
+    description: A Helm chart with Argo Workflows as a subchart
+    digest: 8d2d5297930adf326f7c49fa1c154b4f02e41d0f8ccbd2e414259f1ecdc54115
+    maintainers:
+    - name: komailo
+      url: https://github.com/komailo/helm-charts
+    name: argo-workflows
+    sources:
+    - https://github.com/komailo/helm-charts
+    - https://github.com/argoproj/argo-workflows
+    type: application
+    urls:
+    - https://github.com/komailo/helm-charts/releases/download/argo-workflows-1.0.1/argo-workflows-1.0.1.tgz
+    version: 1.0.1
+  - apiVersion: v2
     created: "2026-12-11T21:32:07.98136766Z"
     dependencies:
     - condition: argo-workflows.enabled
@@ -305,6 +333,29 @@ entries:
     version: 0.1.0
   argocd-avp-secrets:
   - apiVersion: v2
+    created: "2026-12-12T03:08:22.077346987Z"
+    dependencies:
+    - alias: esm
+      condition: external-secrets-manager.enabled
+      name: external-secrets-manager
+      repository: https://komailo.github.io/helm-charts
+      version: 2.0.0
+    - name: sealed-secrets-manager
+      repository: https://komailo.github.io/helm-charts
+      version: 0.2.0
+    description: A Helm chart for managing external secrets for AVP use in ArgoCD
+    digest: 5fcc1c4d19a040386241e21178dda7e8cab43b6616578dbf4ba95ec265faf7bb
+    maintainers:
+    - name: komailo
+      url: https://github.com/komailo/helm-charts
+    name: argocd-avp-secrets
+    sources:
+    - https://github.com/komailo/helm-charts
+    type: application
+    urls:
+    - https://github.com/komailo/helm-charts/releases/download/argocd-avp-secrets-2.0.1/argocd-avp-secrets-2.0.1.tgz
+    version: 2.0.1
+  - apiVersion: v2
     created: "2026-12-11T21:32:08.225686396Z"
     dependencies:
     - alias: esm
@@ -531,6 +582,34 @@ entries:
     - https://github.com/komailo/helm-charts/releases/download/argocd-avp-secrets-1.0.0/argocd-avp-secrets-1.0.0.tgz
     version: 1.0.0
   cert-manager:
+  - apiVersion: v2
+    created: "2026-12-12T03:08:22.260705782Z"
+    dependencies:
+    - alias: cert-manager
+      condition: cert-manager.enabled
+      name: cert-manager
+      repository: https://charts.jetstack.io
+      version: v1.21.3
+    - alias: esm
+      condition: external-secrets-manager.enabled
+      name: external-secrets-manager
+      repository: https://komailo.github.io/helm-charts
+      version: 2.0.0
+    - name: sealed-secrets-manager
+      repository: https://komailo.github.io/helm-charts
+      version: 0.2.0
+    description: A Helm chart with cert-manager as subchart
+    digest: adc06880cefc3f00bcdb8c5ba9629910d0b5fd1db66269ebc5eeef68583de2d5
+    maintainers:
+    - name: komailo
+      url: https://github.com/komailo/helm-charts
+    name: cert-manager
+    sources:
+    - https://github.com/komailo/helm-charts
+    type: application
+    urls:
+    - https://github.com/komailo/helm-charts/releases/download/cert-manager-2.0.1/cert-manager-2.0.1.tgz
+    version: 2.0.1
   - apiVersion: v2
     created: "2026-12-11T21:32:08.465553731Z"
     dependencies:
@@ -964,6 +1043,30 @@ entries:
     version: 0.1.0
   cloudflare-tunnel-remote:
   - apiVersion: v2
+    created: "2026-12-12T03:08:22.448849304Z"
+    dependencies:
+    - alias: esm
+      condition: esm.enabled
+      name: external-secrets-manager
+      repository: https://komailo.github.io/helm-charts
+      version: 2.0.0
+    - name: sealed-secrets-manager
+      repository: https://komailo.github.io/helm-charts
+      version: 0.2.0
+    description: Deploy a remotely managed Cloudflare Tunnel
+    digest: 1a68763f7eb8fad343b49dcfc71197fd857c9b32d0daf7907fd6c73310aa4d05
+    maintainers:
+    - name: komailo
+      url: https://github.com/komailo/helm-charts
+    name: cloudflare-tunnel-remote
+    sources:
+    - https://github.com/komailo/helm-charts
+    - https://github.com/cloudflare/helm-charts
+    type: application
+    urls:
+    - https://github.com/komailo/helm-charts/releases/download/cloudflare-tunnel-remote-2.0.1/cloudflare-tunnel-remote-2.0.1.tgz
+    version: 2.0.1
+  - apiVersion: v2
     created: "2026-12-11T21:32:08.672015902Z"
     dependencies:
     - alias: esm
@@ -1306,6 +1409,34 @@ entries:
     - https://github.com/komailo/helm-charts/releases/download/common-library-0.3.0/common-library-0.3.0.tgz
     version: 0.3.0
   external-dns:
+  - apiVersion: v2
+    created: "2026-12-12T03:08:22.595949403Z"
+    dependencies:
+    - alias: external-dns
+      condition: external-dns.enabled
+      name: external-dns
+      repository: https://kubernetes-sigs.github.io/external-dns/
+      version: 1.24.0
+    - alias: esm
+      condition: external-secrets-manager.enabled
+      name: external-secrets-manager
+      repository: https://komailo.github.io/helm-charts
+      version: 2.0.0
+    - name: sealed-secrets-manager
+      repository: https://komailo.github.io/helm-charts
+      version: 0.2.0
+    description: A Helm chart for External DNS
+    digest: 8c32861c865ba34c75aa975ed2b4acf6905027d4e00800a3b8c7ee645d8a3a99
+    maintainers:
+    - name: komailo
+      url: https://github.com/komailo/helm-charts
+    name: external-dns
+    sources:
+    - https://github.com/komailo/helm-charts
+    type: application
+    urls:
+    - https://github.com/komailo/helm-charts/releases/download/external-dns-2.0.1/external-dns-2.0.1.tgz
+    version: 2.0.1
   - apiVersion: v2
     created: "2026-12-11T21:32:08.874805637Z"
     dependencies:
@@ -1688,6 +1819,33 @@ entries:
     - https://github.com/komailo/helm-charts/releases/download/external-dns-0.1.0/external-dns-0.1.0.tgz
     version: 0.1.0
   external-secrets:
+  - apiVersion: v2
+    created: "2026-12-12T03:08:22.781915921Z"
+    dependencies:
+    - condition: external-secrets.enabled
+      name: external-secrets
+      repository: https://charts.external-secrets.io
+      version: 2.15.0
+    - alias: esm
+      condition: external-secrets-manager.enabled
+      name: external-secrets-manager
+      repository: https://komailo.github.io/helm-charts
+      version: 2.0.0
+    - name: sealed-secrets-manager
+      repository: https://komailo.github.io/helm-charts
+      version: 0.2.0
+    description: A Helm chart with external-secrets as subchart
+    digest: d9153d68a1bdf78e84a41916de9fb683e85c9517118a0a518f480fb5ee07e007
+    maintainers:
+    - name: komailo
+      url: https://github.com/komailo/helm-charts
+    name: external-secrets
+    sources:
+    - https://github.com/komailo/helm-charts
+    type: application
+    urls:
+    - https://github.com/komailo/helm-charts/releases/download/external-secrets-7.0.1/external-secrets-7.0.1.tgz
+    version: 7.0.1
   - apiVersion: v2
     created: "2026-12-11T21:32:09.089607649Z"
     dependencies:
@@ -3546,4 +3704,4 @@ entries:
     urls:
     - https://github.com/komailo/helm-charts/releases/download/whoami-0.1.0/whoami-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-11T23:18:45.573224047Z"
+generated: "2026-12-12T03:08:22.782568464Z"
