@@ -2,7 +2,7 @@ apiVersion: v2
 name: argo-workflows
 description: A Helm chart with Argo Workflows as a subchart
 type: application
-version: 1.0.0
+version: 1.0.1
 maintainers:
   - name: komailo
     url: https://github.com/komailo/helm-charts
@@ -20,5 +20,5 @@ dependencies:
     condition: esm.enabled
     alias: esm
   - name: sealed-secrets-manager
-    version: "0.1.0"
+    version: "0.2.0"
     repository: https://komailo.github.io/helm-charts

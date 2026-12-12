@@ -3,7 +3,7 @@ name: external-dns
 description: A Helm chart for External DNS
 type: application
 
-version: 2.0.0
+version: 2.0.1
 
 maintainers:
   - name: komailo
@@ -23,5 +23,5 @@ dependencies:
     condition: external-secrets-manager.enabled
     alias: esm
   - name: sealed-secrets-manager
-    version: "0.1.0"
+    version: "0.2.0"
     repository: https://komailo.github.io/helm-charts
