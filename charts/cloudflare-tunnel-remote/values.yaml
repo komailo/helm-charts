@@ -16,7 +16,3 @@ cloudflare-tunnel-remote:
     annotations: {}
   podAnnotations: {}
   podLabels: {}
-
-esm:
-  enabled: true
-  SimpleSecrets: []
