@@ -35,6 +35,22 @@ The list can contain the same name in different namespaces. Each namespace and n
 
 Use the target cluster's public sealing certificate. By default, `kubeseal` uses [strict scope](https://github.com/bitnami/sealed-secrets#scopes), which binds each ciphertext value to the rendered name and namespace. Reseal the values if you change either. For a different scope, seal using that scope and set the corresponding annotation on the list entry.
 
+## Render from a parent chart
+
+Add `sealed-secrets-manager` 0.3.0 or later as a Helm dependency. When a parent template decides which SealedSecrets to create, call `sealed-secrets-manager.render` with the entries and the release namespace.
+
+| Argument | Type | Description |
+| --- | --- | --- |
+| `secrets` | list | Uses the same fields and validation as the `secrets` values list. Pass an empty list to render nothing. |
+| `releaseNamespace` | string | Fallback namespace for entries without an explicit `namespace`. |
+
+```gotemplate
+{{- $entry := dict "name" "app-credentials" "encryptedData" (dict "api-token" "Ag...") -}}
+{{- include "sealed-secrets-manager.render" (dict "secrets" (list $entry) "releaseNamespace" .Release.Namespace) }}
+```
+
+Call the helper once with the entries it should render so it can check for duplicate names within each namespace. The dependency also renders any entries configured in its values, so give each resource to a single renderer.
+
 ## Upgrade from 0.1.0
 
 Version 0.2.0 requires a `secrets` list. Move each old map key into a list entry's `name`, and place its ciphertext map under `encryptedData`. Keep the same name and namespace to reuse existing strict-scope ciphertext.
