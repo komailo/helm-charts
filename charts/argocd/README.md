@@ -1,6 +1,6 @@
 # Argo CD
 
-This chart wraps upstream chart `argo-cd` version `10.1.3` (Argo CD `v3.4.5`).
+This chart wraps the upstream `argo-cd` chart.
 
 ## Install from this repository
 
@@ -21,7 +21,10 @@ The subchart installs and upgrades the Application, ApplicationSet, and AppProje
 | `argocd.global.domain` | string | `argocd.example.com` | Set the default hostname for Argo CD. |
 | `argocd.server.ingress.enabled` | bool | `false` | Create an Ingress for the Argo CD server. |
 | `extraManifests` | list | `[]` | Kubernetes objects from deployment values. ApplicationSet expressions pass through to Argo CD. |
+| `sealed-secrets-manager.secrets` | list | Empty | SealedSecrets to render from ciphertext in the Helm values. |
 
-Put upstream values under the `argocd` dependency alias. See the [upstream chart documentation](https://github.com/argoproj/argo-helm/tree/argo-cd-10.1.3/charts/argo-cd) for the full values reference.
+Put upstream values under the `argocd` dependency alias. See the [upstream chart documentation](https://github.com/argoproj/argo-helm/tree/main/charts/argo-cd) for the values reference.
 
-Register the Argo CD CRDs before installing with Applications, ApplicationSets, or AppProjects in `extraManifests`. Provision credentials for private repositories separately.
+Register the Argo CD CRDs before installing with Applications, ApplicationSets, or AppProjects in `extraManifests`.
+Install the Sealed Secrets controller before you configure `sealed-secrets-manager.secrets`.
+Set the template label `argocd.argoproj.io/secret-type: repo-creds` for repository credential templates.

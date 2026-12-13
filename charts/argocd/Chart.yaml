@@ -2,8 +2,7 @@ apiVersion: v2
 name: argocd
 description: A Helm chart with Argo CD as a subchart
 type: application
-version: 0.3.1
-appVersion: "v3.4.5"
+version: 0.3.2
 maintainers:
   - name: komailo
     url: https://github.com/komailo/helm-charts
@@ -16,3 +15,6 @@ dependencies:
     repository: https://argoproj.github.io/argo-helm
     alias: argocd
     condition: argocd.enabled
+  - name: sealed-secrets-manager
+    version: "0.3.0"
+    repository: https://komailo.github.io/helm-charts
