@@ -4,11 +4,8 @@
 chart-repos: []
 exclude-deprecated: true
 excluded-charts:
-  - argocd-avp-secrets
-  - cert-manager
   - cloudflare-tunnel-remote
   - common-library
-  - external-dns
   - external-secrets
   - ingress-nginx
   - k8s-metrics-server

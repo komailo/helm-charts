@@ -42,6 +42,6 @@ If you are migrating from `tunnel_token`, use a new Secret name and wait for the
 | `esm.SimpleSecrets` | `[]` | ExternalSecret definitions for individual keys. |
 | `sealed-secrets-manager` | `{}` | Secret names mapped to keys and their [`kubeseal` ciphertext](https://github.com/komailo/helm-charts/tree/main/charts/sealed-secrets-manager). |
 
-See the [External Secrets Manager chart](https://github.com/komailo/helm-charts/tree/main/charts/external-secrets-manager) for store and refresh settings.
+See the [External Secrets Manager 2.0.0 documentation](https://github.com/komailo/helm-charts/tree/external-secrets-manager-2.0.0/charts/external-secrets-manager#configuration--feature-flags) for store and refresh settings.
 
 The local templates are adapted from version 0.1.2 of the [Cloudflare Helm chart](https://github.com/cloudflare/helm-charts/tree/main/charts/cloudflare-tunnel-remote) under the [Apache License, Version 2.0](LICENSE).

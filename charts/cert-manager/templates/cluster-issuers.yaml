@@ -1,2 +1,0 @@
----
-{{ include "mychart.letsencrypt-cluster-issuers" . }}
