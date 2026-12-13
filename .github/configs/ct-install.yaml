@@ -8,7 +8,6 @@ excluded-charts:
   - common-library
   - ingress-nginx
   - k8s-metrics-server
-  - librechat
   - local-path-provisioner
   - traefik
   - whoami
