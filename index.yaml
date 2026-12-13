@@ -3226,6 +3226,21 @@ entries:
     version: 0.1.0
   sealed-secrets-manager:
   - apiVersion: v2
+    created: "2026-12-13T03:42:51.405287403Z"
+    description: A Helm chart to create Bitnami SealedSecret resources
+    digest: 0f9d09e265d2c4d72ca9fc38864d3b382a021a05bf035c88a3093e6c6402c898
+    maintainers:
+    - name: komailo
+      url: https://github.com/komailo/helm-charts
+    name: sealed-secrets-manager
+    sources:
+    - https://github.com/komailo/helm-charts
+    - https://github.com/bitnami/sealed-secrets
+    type: application
+    urls:
+    - https://github.com/komailo/helm-charts/releases/download/sealed-secrets-manager-0.3.0/sealed-secrets-manager-0.3.0.tgz
+    version: 0.3.0
+  - apiVersion: v2
     created: "2026-12-11T23:18:45.572971011Z"
     description: A Helm chart to create Bitnami SealedSecret resources
     digest: 74714846838a355da1064b15966f580448f7241b9965a76a1ffc94743c504865
@@ -3704,4 +3719,4 @@ entries:
     urls:
     - https://github.com/komailo/helm-charts/releases/download/whoami-0.1.0/whoami-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-12T03:08:22.782568464Z"
+generated: "2026-12-13T03:42:51.405544811Z"
