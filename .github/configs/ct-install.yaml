@@ -6,7 +6,6 @@ exclude-deprecated: true
 excluded-charts:
   - cloudflare-tunnel-remote
   - common-library
-  - external-secrets
   - ingress-nginx
   - k8s-metrics-server
   - librechat
