@@ -1,5 +1,8 @@
 # Repository Guidelines
 
+Make chart changes and open pull requests in `komailo/mono` under `infra/helm-charts`.
+The publish workflow copies this subtree to the public release repository. [komailo/helm-charts](https://github.com/komailo/helm-charts)
+
 ## Project Structure & Module Organization
 All Helm charts live in `charts/`; each directory contains a `Chart.yaml`, `values.yaml`, templates, and optional child charts under `charts/<name>/charts`. Shared helper logic belongs in `charts/common-library`. Automation scripts (chart index rebuild, release pruning) live in `.scripts/`, while workflow logic and chart-testing configs are under `.github/`. Root files such as `disk-bench.yaml` or `secret-test.yaml` are standalone manifests used for local experiments; keep them in sync with the chart values they document.
 
