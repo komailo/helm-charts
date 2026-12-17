@@ -318,6 +318,30 @@ entries:
     version: 0.1.0
   argocd:
   - apiVersion: v2
+    created: "2026-12-17T05:54:30.316207493Z"
+    dependencies:
+    - alias: argocd
+      condition: argocd.enabled
+      name: argo-cd
+      repository: https://argoproj.github.io/argo-helm
+      version: 10.20.12
+    - name: sealed-secrets-manager
+      repository: https://komailo.github.io/helm-charts
+      version: 0.3.0
+    description: A Helm chart with Argo CD as a subchart
+    digest: 4b0f24bfa3895f27e3fcfeacc9f6a2404c54aa1f536d2945d09111e438fc1f75
+    maintainers:
+    - name: komailo
+      url: https://github.com/komailo/helm-charts
+    name: argocd
+    sources:
+    - https://github.com/komailo/helm-charts
+    - https://github.com/argoproj/argo-cd
+    type: application
+    urls:
+    - https://github.com/komailo/helm-charts/releases/download/argocd-0.3.3/argocd-0.3.3.tgz
+    version: 0.3.3
+  - apiVersion: v2
     created: "2026-12-14T16:07:25.591069346Z"
     dependencies:
     - alias: argocd
@@ -3988,4 +4012,4 @@ entries:
     urls:
     - https://github.com/komailo/helm-charts/releases/download/whoami-0.1.0/whoami-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-17T05:54:03.652186884Z"
+generated: "2026-12-17T05:54:30.316445401Z"
