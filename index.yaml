@@ -31,6 +31,20 @@ entries:
     version: 0.1.0
   apps-on-a-cluster:
   - apiVersion: v2
+    created: "2026-12-23T03:42:31.247420243Z"
+    description: Renders Argo CD Applications for a single target cluster
+    digest: 11671315633c0e40b561c306a7ecee15fb2bf3d33ac0f5bf6e7f2ed49af7fc8d
+    maintainers:
+    - name: komailo
+      url: https://github.com/komailo/helm-charts
+    name: apps-on-a-cluster
+    sources:
+    - https://github.com/komailo/helm-charts
+    type: application
+    urls:
+    - https://github.com/komailo/helm-charts/releases/download/apps-on-a-cluster-0.3.1/apps-on-a-cluster-0.3.1.tgz
+    version: 0.3.1
+  - apiVersion: v2
     created: "2026-12-11T14:36:30.209128346Z"
     description: Renders Argo CD Applications for a single target cluster
     digest: e035329333c83ced83af3aac8ce0df3725ffdf31d5ab4f98d2393c04ead0b84e
@@ -58,6 +72,52 @@ entries:
     urls:
     - https://github.com/komailo/helm-charts/releases/download/apps-on-a-cluster-0.2.0/apps-on-a-cluster-0.2.0.tgz
     version: 0.2.0
+  arc-controller:
+  - apiVersion: v2
+    created: "2026-12-23T03:42:31.488932326Z"
+    dependencies:
+    - condition: gha-runner-scale-set-controller.enabled
+      name: gha-runner-scale-set-controller
+      repository: oci://ghcr.io/actions/actions-runner-controller-charts
+      version: 0.15.1
+    description: A Helm chart with GitHub Actions Runner Controller as a subchart
+    digest: 9af2f950eee0b0d498b53f99a79268e3d71c50eeb95034f1482df82109a271c8
+    maintainers:
+    - name: komailo
+      url: https://github.com/komailo/helm-charts
+    name: arc-controller
+    sources:
+    - https://github.com/komailo/helm-charts
+    - https://github.com/actions/actions-runner-controller
+    type: application
+    urls:
+    - https://github.com/komailo/helm-charts/releases/download/arc-controller-0.1.0/arc-controller-0.1.0.tgz
+    version: 0.1.0
+  arc-runner-scale-set:
+  - apiVersion: v2
+    created: "2026-12-23T03:42:31.709343664Z"
+    dependencies:
+    - condition: gha-runner-scale-set.enabled
+      name: gha-runner-scale-set
+      repository: oci://ghcr.io/actions/actions-runner-controller-charts
+      version: 0.15.1
+    - name: sealed-secrets-manager
+      repository: https://komailo.github.io/helm-charts
+      version: 0.3.0
+    description: A Helm chart with an ephemeral GitHub Actions runner scale set and
+      optional network policy
+    digest: e2a5fdeed75f21226c76b25f4bbe012319cc6a3af3dddcfcd16b1c992f7acfe0
+    maintainers:
+    - name: komailo
+      url: https://github.com/komailo/helm-charts
+    name: arc-runner-scale-set
+    sources:
+    - https://github.com/komailo/helm-charts
+    - https://github.com/actions/actions-runner-controller
+    type: application
+    urls:
+    - https://github.com/komailo/helm-charts/releases/download/arc-runner-scale-set-0.1.0/arc-runner-scale-set-0.1.0.tgz
+    version: 0.1.0
   argo-workflows:
   - apiVersion: v2
     created: "2026-12-17T05:54:03.652024359Z"
@@ -4050,4 +4110,4 @@ entries:
     urls:
     - https://github.com/komailo/helm-charts/releases/download/whoami-0.1.0/whoami-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-17T06:03:56.517333984Z"
+generated: "2026-12-23T03:42:31.709571561Z"
