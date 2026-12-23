@@ -9,6 +9,8 @@ This chart renders Argo CD Applications for one destination cluster. Install or 
 | `appChartRepoUrl` | OCI URL that selects the naming and values layout for app-chart Applications. |
 | `helmValuesRepoUrl` | Git repository with cluster overrides. For AVP applications, use an HTTPS GitHub repository URL. |
 | `helmValuesPath` | Directory for cluster overrides relative to the root of the values repository. Leave it empty to use the repository root. |
+| `clusterApps[].applicationName` | Optional Application base name. The cluster name is appended. |
+| `clusterApps[].valuesPath` | Optional override for the chart values directory relative to `helmValuesPath`. |
 | `argocdManifestRepoUrl` | Git source for charts under `charts/` when an application entry omits `chartRepoUrl`. |
 
 Pass the cluster registry values and set the destination name when you render the chart.

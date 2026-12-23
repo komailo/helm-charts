@@ -1,0 +1,19 @@
+apiVersion: v2
+name: arc-runner-scale-set
+description: A Helm chart with an ephemeral GitHub Actions runner scale set and optional network policy
+type: application
+version: 0.1.0
+maintainers:
+  - name: komailo
+    url: https://github.com/komailo/helm-charts
+sources:
+  - https://github.com/komailo/helm-charts
+  - https://github.com/actions/actions-runner-controller
+dependencies:
+  - name: gha-runner-scale-set
+    version: "0.15.1"
+    repository: oci://ghcr.io/actions/actions-runner-controller-charts
+    condition: gha-runner-scale-set.enabled
+  - name: sealed-secrets-manager
+    version: "0.3.0"
+    repository: https://komailo.github.io/helm-charts

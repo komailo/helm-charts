@@ -1,0 +1,16 @@
+apiVersion: v2
+name: arc-controller
+description: A Helm chart with GitHub Actions Runner Controller as a subchart
+type: application
+version: 0.1.0
+maintainers:
+  - name: komailo
+    url: https://github.com/komailo/helm-charts
+sources:
+  - https://github.com/komailo/helm-charts
+  - https://github.com/actions/actions-runner-controller
+dependencies:
+  - name: gha-runner-scale-set-controller
+    version: "0.15.1"
+    repository: oci://ghcr.io/actions/actions-runner-controller-charts
+    condition: gha-runner-scale-set-controller.enabled

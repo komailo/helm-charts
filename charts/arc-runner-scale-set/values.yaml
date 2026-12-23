@@ -1,0 +1,10 @@
+gha-runner-scale-set:
+  enabled: false
+  template:
+    metadata:
+      labels:
+        ci-runner: github-actions
+networkPolicy:
+  enabled: false
+sealed-secrets-manager:
+  secrets: []

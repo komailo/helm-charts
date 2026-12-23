@@ -29,7 +29,9 @@
 
 {/* Generate ArgoCD Application Name, this includes the chart name and cluster name for sure */}}
 {{- define "mychart.generate-argocd-app-name" -}}
-{{- if and .app.name .Values.appChartRepoUrl (eq .app.chartRepoUrl .Values.appChartRepoUrl) -}}
+{{- if .app.applicationName -}}
+{{ .app.applicationName }}-{{ .Values.clusterName }}
+{{- else if and .app.name .Values.appChartRepoUrl (eq .app.chartRepoUrl .Values.appChartRepoUrl) -}}
 {{ .app.name }}-{{ .Values.clusterName }}
 {{- else if and (.app.chart) (.app.name) -}}
 {{ .app.chart }}-{{ .app.name }}-{{ .Values.clusterName }}
@@ -43,7 +45,9 @@
  /* Generate the root dir that should be used in helm-values */}}
 {{- define "mychart.generate-helm-values-reference" -}}
 {{- $valuesPath := trimAll "/" .Values.helmValuesPath -}}
-{{- if and .Values.appChartRepoUrl (eq .app.chartRepoUrl .Values.appChartRepoUrl) -}}
+{{- if .app.valuesPath -}}
+{{- list $valuesPath (trimAll "/" .app.valuesPath) | compact | join "/" -}}
+{{- else if and .Values.appChartRepoUrl (eq .app.chartRepoUrl .Values.appChartRepoUrl) -}}
 {{- list $valuesPath "app-chart" .app.name | compact | join "/" -}}
 {{- else if and .app.chartRepoUrl (hasPrefix "oci://" .app.chartRepoUrl) -}}
 {{- list $valuesPath .app.name | compact | join "/" -}}
