@@ -77,17 +77,29 @@ tasks:
       - |
         set -eu
         mkdir -p "$DEST"
-        git -C ../.. archive --format=tar --output="$DEST/source.tar" "$REF" -- infra/helm-charts infra/helm-app-chart infra/helm-values
-        tar -xf "$DEST/source.tar" -C "$DEST"
-        if [ "{{.FAMILY}}" = app ]; then exit 0; fi
-        submodule=infra/helm-charts/charts/local-path-provisioner/deps/local-path-provisioner-src
-        revision=$(git rev-parse "$REF:$submodule")
-        if ! git -C "../../$submodule" cat-file -e "$revision"; then
-          git -C "../../$submodule" fetch origin "$revision"
+        root=infra/helm
+        app=app-charts
+        depth=2
+        if ! git cat-file -e "$REF:$root/$app"; then
+          root=infra
+          app=helm-app-chart
+          depth=1
         fi
-        git -C "../../$submodule" archive --output="$DEST/source.tar" "$revision"
-        mkdir -p "$DEST/$submodule"
-        tar -xf "$DEST/source.tar" -C "$DEST/$submodule"
+        git -C ../../.. archive --format=tar --output="$DEST/source.tar" "$REF" -- "$root/helm-charts" "$root/helm-values" "$root/$app"
+        mkdir -p "$DEST/infra"
+        tar -xf "$DEST/source.tar" -C "$DEST/infra" --strip-components="$depth"
+        if [ "$app" = helm-app-chart ]; then
+          mv "$DEST/infra/helm-app-chart" "$DEST/infra/app-charts"
+        fi
+        if [ "{{.FAMILY}}" = app ]; then exit 0; fi
+        submodule=helm-charts/charts/local-path-provisioner/deps/local-path-provisioner-src
+        revision=$(git rev-parse "$REF:$root/$submodule")
+        if ! git -C "../$submodule" cat-file -e "$revision"; then
+          git -C "../$submodule" fetch origin "$revision"
+        fi
+        git -C "../$submodule" archive --output="$DEST/source.tar" "$revision"
+        mkdir -p "$DEST/infra/$submodule"
+        tar -xf "$DEST/source.tar" -C "$DEST/infra/$submodule"
 
   render:
     internal: true
@@ -109,10 +121,10 @@ tasks:
           fi
         fi
         mkdir -p "$out/defaults"
-        for chart in "$source"/helm-charts/charts/* "$source"/helm-app-chart/*; do
+        for chart in "$source"/helm-charts/charts/* "$source"/app-charts/*; do
           [ -f "$chart/Chart.yaml" ] || continue
           case "$family:$chart" in
-            app:*/helm-charts/*|wrappers:*/helm-app-chart/*) continue ;;
+            app:*/helm-charts/*|wrappers:*/app-charts/*) continue ;;
           esac
           name=${chart##*/}
           helm dependency update "$chart" --skip-refresh
@@ -130,8 +142,8 @@ tasks:
           case "$name" in
             app-chart|meta-app)
               [ "$family" != wrappers ] || continue
-              chart="$source/helm-app-chart/$name"
-              if [ "$name" = meta-app ]; then chart="$source/helm-app-chart/meta-app-chart"; fi
+              chart="$source/app-charts/$name"
+              if [ "$name" = meta-app ]; then chart="$source/app-charts/meta-app-chart"; fi
               ;;
             *)
               [ "$family" != app ] || continue
