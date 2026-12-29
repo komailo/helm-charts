@@ -2,14 +2,179 @@ version: "3"
 
 vars:
   BASE_REF: '{{.BASE_REF | default "origin/main"}}'
+  HEAD_REF: '{{.HEAD_REF | default "HEAD"}}'
 
 tasks:
   ci:
-    desc: Validate charts and compare rendered manifests with the base revision
+    desc: Compare wrapper manifests from two Git commits
     cmds:
-      - python3 ../helm-ci.py helm-charts --base "{{.BASE_REF}}"
+      - task: compare
+        vars: {FAMILY: wrappers}
 
   test-values:
-    desc: Render all matching values with the current charts
+    desc: Render wrapper charts with the current values
     cmds:
-      - python3 ../helm-ci.py helm-charts
+      - task: render
+        vars: {FAMILY: wrappers, SOURCE: "..", OUT: ".generated", CACHE: ".task-tmp/helm"}
+
+  compare:
+    internal: true
+    vars:
+      WORK:
+        sh: mktemp -d
+    env:
+      BASE_REF: "{{.BASE_REF}}"
+      HEAD_REF: "{{.HEAD_REF}}"
+    cmds:
+      - defer: rm -rf "{{.WORK}}"
+      - task: snapshot
+        vars: {REF: "{{.BASE_REF}}", DEST: "{{.WORK}}/base", FAMILY: "{{.FAMILY}}"}
+      - task: snapshot
+        vars: {REF: "{{.HEAD_REF}}", DEST: "{{.WORK}}/head", FAMILY: "{{.FAMILY}}"}
+      - task: render
+        vars: {SOURCE: "{{.WORK}}/base/infra", OUT: "{{.WORK}}/base/out", FAMILY: "{{.FAMILY}}", CACHE: "{{.WORK}}/helm"}
+      - task: render
+        vars: {SOURCE: "{{.WORK}}/head/infra", OUT: "{{.WORK}}/head/out", FAMILY: "{{.FAMILY}}", CACHE: "{{.WORK}}/helm"}
+      - |
+        set -eu
+        mkdir -p .task-tmp/diff
+        patch="$PWD/.task-tmp/diff/manifests.diff"
+        cd "{{.WORK}}"
+        status=0
+        git diff --no-index --no-color --no-ext-diff --no-textconv -- base/out head/out > "$patch" || status=$?
+        if [ "$status" -gt 1 ]; then exit "$status"; fi
+        if [ "$status" -eq 0 ]; then
+          message="No manifest changes against $BASE_REF."
+        else
+          message="Manifest changes against $BASE_REF"
+          git diff --no-index --no-color --stat -- base/out head/out > stats || test "$?" -eq 1
+          cat stats
+          if [ -n "${GITHUB_OUTPUT:-}" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Full patch in $patch"
+          fi
+        fi
+        echo "$message"
+        if [ -n "${GITHUB_STEP_SUMMARY:-}" ]; then
+          echo "$message" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$status" -eq 1 ]; then
+            {
+              echo 'Download the manifest diff artifact for the full patch.'
+              echo '~~~text'
+              cat stats
+              echo '~~~'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+        fi
+
+  snapshot:
+    internal: true
+    env:
+      REF: "{{.REF}}"
+      DEST: "{{.DEST}}"
+    cmds:
+      - |
+        set -eu
+        mkdir -p "$DEST"
+        git -C ../.. archive --format=tar --output="$DEST/source.tar" "$REF" -- infra/helm-charts infra/helm-app-chart infra/helm-values
+        tar -xf "$DEST/source.tar" -C "$DEST"
+        if [ "{{.FAMILY}}" = app ]; then exit 0; fi
+        submodule=infra/helm-charts/charts/local-path-provisioner/deps/local-path-provisioner-src
+        revision=$(git rev-parse "$REF:$submodule")
+        if ! git -C "../../$submodule" cat-file -e "$revision"; then
+          git -C "../../$submodule" fetch origin "$revision"
+        fi
+        git -C "../../$submodule" archive --output="$DEST/source.tar" "$revision"
+        mkdir -p "$DEST/$submodule"
+        tar -xf "$DEST/source.tar" -C "$DEST/$submodule"
+
+  render:
+    internal: true
+    env:
+      HELM_REPOSITORY_CONFIG: "{{.CACHE}}/repositories.yaml"
+      HELM_REPOSITORY_CACHE: "{{.CACHE}}/cache"
+    cmds:
+      - |
+        set -eu
+        source="{{.SOURCE}}"
+        out="{{.OUT}}"
+        family="{{.FAMILY}}"
+        if [ ! -f "$HELM_REPOSITORY_CONFIG" ]; then
+          helm repo add komailo https://komailo.github.io/helm-charts
+          if [ "$family" != app ]; then
+            helm repo add argo https://argoproj.github.io/argo-helm
+            helm repo add metrics https://kubernetes-sigs.github.io/metrics-server/
+            helm repo add sealed https://bitnami.github.io/sealed-secrets
+          fi
+        fi
+        mkdir -p "$out/defaults"
+        for chart in "$source"/helm-charts/charts/* "$source"/helm-app-chart/*; do
+          [ -f "$chart/Chart.yaml" ] || continue
+          case "$family:$chart" in
+            app:*/helm-charts/*|wrappers:*/helm-app-chart/*) continue ;;
+          esac
+          name=${chart##*/}
+          helm dependency update "$chart" --skip-refresh
+          helm lint "$chart" --kube-version 1.29.0
+          case "$name" in
+            common-library|library-app-chart) continue ;;
+          esac
+          helm template "$name" "$chart" > "$out/defaults/$name.yaml"
+        done
+
+        count=0
+        for group in "$source"/helm-values/*; do
+          [ -d "$group" ] || continue
+          name=${group##*/}
+          case "$name" in
+            app-chart|meta-app)
+              [ "$family" != wrappers ] || continue
+              chart="$source/helm-app-chart/$name"
+              if [ "$name" = meta-app ]; then chart="$source/helm-app-chart/meta-app-chart"; fi
+              ;;
+            *)
+              [ "$family" != app ] || continue
+              chart="$source/helm-charts/charts/$name"
+              ;;
+          esac
+          for values in "$group"/*.yaml "$group"/*/*.yaml "$group"/.common.yaml; do
+            [ -f "$values" ] || continue
+            dir=${values%/*}
+            file=${values##*/}
+            if [ "$file" = .common.yaml ]; then
+              set -- "$dir"/*.yaml
+              if [ -f "$1" ]; then continue; fi
+            fi
+            release=${dir##*/}
+            namespace=$release
+            set --
+            if [ "$file" != .common.yaml ] && [ -f "$dir/.common.yaml" ]; then
+              set -- "$@" -f "$dir/.common.yaml"
+            fi
+            case "$file" in
+              cluster-*.yaml|-cluster-*.yaml)
+                cluster=${file#-}
+                cluster=${cluster#cluster-}
+                cluster=${cluster%.yaml}
+                if [ "$name" = app-chart ] && [ -f "$group/.common-$cluster.yaml" ]; then
+                  set -- "$@" -f "$group/.common-$cluster.yaml"
+                fi
+                set -- "$@" --set-string "clusterName=$cluster"
+                ;;
+            esac
+            case "$name" in
+              apps-on-a-cluster) release="cluster-charts-$cluster"; namespace=argocd ;;
+              argocd) release=${file%.yaml} ;;
+              arc-controller) namespace=arc-system ;;
+            esac
+            relative=${values#"$source/helm-values/"}
+            if [ "$name" = app-chart ]; then relative="app-charts/${relative#app-chart/}"; fi
+            echo "Rendering $relative with ${chart##*/}"
+            mkdir -p "$out/${relative%/*}"
+            helm template "$release" "$chart" --namespace "$namespace" "$@" -f "$values" > "$out/$relative"
+            count=$((count + 1))
+          done
+        done
+        echo "Rendered $count configurations."
+        test "$count" -gt 0

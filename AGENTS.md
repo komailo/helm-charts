@@ -14,8 +14,8 @@ YAML stays two-space indented with lowercase `kebab-case` resource names mirrori
 
 ## Testing Guidelines
 Initialize the local-path-provisioner [submodule](../argo-workflows/ott-production-1/helm-charts-publish/README.md).
-From the root, run `task infra:helm-charts:ci` with Python 3.9 or later and Helm 4.3.1.
-Review `.task-tmp/diff/manifests.diff` in this directory. Set `BASE_REF` to compare with a revision other than `origin/main`.
+From the root, run `task infra:helm-charts:ci` with Helm 4.3.1.
+Review `.task-tmp/diff/manifests.diff` in this directory. Set `BASE_REF` and `HEAD_REF` to compare two commits. The defaults are `origin/main` and `HEAD`.
 
 Add smoke tests under `templates/tests/` when charts support `helm test`. When editing a chart, rerun `ct list-changed --config .github/configs/ct-lint.yaml` to confirm the test matrix and execute the corresponding `ct lint`/`ct install` steps locally. Capture helm output or screenshots for anything affecting rendered manifests or dashboards, and summarize that evidence in the PR description.
 
