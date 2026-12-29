@@ -1,0 +1,15 @@
+version: "3"
+
+vars:
+  BASE_REF: '{{.BASE_REF | default "origin/main"}}'
+
+tasks:
+  ci:
+    desc: Validate charts and compare rendered manifests with the base revision
+    cmds:
+      - python3 ../helm-ci.py helm-charts --base "{{.BASE_REF}}"
+
+  test-values:
+    desc: Render all matching values with the current charts
+    cmds:
+      - python3 ../helm-ci.py helm-charts

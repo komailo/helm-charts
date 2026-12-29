@@ -13,6 +13,10 @@ Use Helm 3.16+ and keep dependencies fresh: `helm dependency update charts/<char
 YAML stays two-space indented with lowercase `kebab-case` resource names mirroring directory names (`sealed-secrets`, `local-path-provisioner`). Keep helper templates in `_helpers.tpl` and namespace them, e.g., `{{- define "my-chart.labels" -}}`. Default `.Values` lookups defensively (`| default "ClusterIP"`) and document any new keys inside the chart’s README or comments in `values.yaml`. Avoid committing generated `charts/*/charts` folders; CI rebuilds them.
 
 ## Testing Guidelines
+Initialize the local-path-provisioner [submodule](../argo-workflows/ott-production-1/helm-charts-publish/README.md).
+From the root, run `task infra:helm-charts:ci` with Python 3.9 or later and Helm 4.3.1.
+Review `.task-tmp/diff/manifests.diff` in this directory. Set `BASE_REF` to compare with a revision other than `origin/main`.
+
 Add smoke tests under `templates/tests/` when charts support `helm test`. When editing a chart, rerun `ct list-changed --config .github/configs/ct-lint.yaml` to confirm the test matrix and execute the corresponding `ct lint`/`ct install` steps locally. Capture helm output or screenshots for anything affecting rendered manifests or dashboards, and summarize that evidence in the PR description.
 
 ## Commit & Pull Request Guidelines
