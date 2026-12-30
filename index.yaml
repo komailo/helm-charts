@@ -3634,6 +3634,24 @@ entries:
     version: 0.1.0
   postgresql:
   - apiVersion: v2
+    created: "2026-12-30T18:20:19.206745492Z"
+    dependencies:
+    - name: sealed-secrets-manager
+      repository: https://komailo.github.io/helm-charts
+      version: 0.3.0
+    description: sealed-secrets-manager for PostgreSQL
+    digest: 869133555d7aa701eac40260967a12d0e0646cdfce7b6daeafe8b3b6f2495e10
+    maintainers:
+    - name: komailo
+      url: https://github.com/komailo/helm-charts
+    name: postgresql
+    sources:
+    - https://github.com/komailo/helm-charts
+    type: application
+    urls:
+    - https://github.com/komailo/helm-charts/releases/download/postgresql-0.7.0/postgresql-0.7.0.tgz
+    version: 0.7.0
+  - apiVersion: v2
     created: "2026-12-30T18:11:54.948668713Z"
     dependencies:
     - name: sealed-secrets-manager
@@ -4204,4 +4222,4 @@ entries:
     urls:
     - https://github.com/komailo/helm-charts/releases/download/whoami-0.1.0/whoami-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-30T18:11:54.949122871Z"
+generated: "2026-12-30T18:20:19.207033923Z"
