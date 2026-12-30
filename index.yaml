@@ -1665,6 +1665,63 @@ entries:
     urls:
     - https://github.com/komailo/helm-charts/releases/download/cloudflare-tunnel-remote-0.1.0/cloudflare-tunnel-remote-0.1.0.tgz
     version: 0.1.0
+  cnpg-barman:
+  - apiVersion: v2
+    created: "2026-12-30T17:18:32.383057805Z"
+    dependencies:
+    - name: plugin-barman-cloud
+      repository: https://cloudnative-pg.github.io/charts
+      version: 0.9.0
+    description: plugin-barman-cloud for PostgreSQL
+    digest: f63bbb766b40ad1df33a92282127e94ae570e23c91dbdc6b8a29be15e3d63f0f
+    maintainers:
+    - name: komailo
+      url: https://github.com/komailo/helm-charts
+    name: cnpg-barman
+    sources:
+    - https://github.com/komailo/helm-charts
+    type: application
+    urls:
+    - https://github.com/komailo/helm-charts/releases/download/cnpg-barman-0.1.0/cnpg-barman-0.1.0.tgz
+    version: 0.1.0
+  cnpg-certificates:
+  - apiVersion: v2
+    created: "2026-12-30T17:18:32.589411222Z"
+    dependencies:
+    - name: cert-manager
+      repository: https://charts.jetstack.io
+      version: v1.22.0
+    description: cert-manager for PostgreSQL
+    digest: 7dd89794dfdcab3234906f807b23289614b7975664b5eb9ecebbbe4c9da1be38
+    maintainers:
+    - name: komailo
+      url: https://github.com/komailo/helm-charts
+    name: cnpg-certificates
+    sources:
+    - https://github.com/komailo/helm-charts
+    type: application
+    urls:
+    - https://github.com/komailo/helm-charts/releases/download/cnpg-certificates-0.1.0/cnpg-certificates-0.1.0.tgz
+    version: 0.1.0
+  cnpg-operator:
+  - apiVersion: v2
+    created: "2026-12-30T17:18:32.850189281Z"
+    dependencies:
+    - name: cloudnative-pg
+      repository: https://cloudnative-pg.github.io/charts
+      version: 0.30.0
+    description: cloudnative-pg for PostgreSQL
+    digest: 21a235fb8e44b98f91494af6815b3eddd6708aef1ec26f5839d064eccad384a1
+    maintainers:
+    - name: komailo
+      url: https://github.com/komailo/helm-charts
+    name: cnpg-operator
+    sources:
+    - https://github.com/komailo/helm-charts
+    type: application
+    urls:
+    - https://github.com/komailo/helm-charts/releases/download/cnpg-operator-0.1.0/cnpg-operator-0.1.0.tgz
+    version: 0.1.0
   common-library:
   - apiVersion: v2
     created: "2025-12-03T23:31:12.098626-05:00"
@@ -3575,6 +3632,25 @@ entries:
     urls:
     - https://github.com/komailo/helm-charts/releases/download/metallb-0.1.0/metallb-0.1.0.tgz
     version: 0.1.0
+  postgresql:
+  - apiVersion: v2
+    created: "2026-12-30T17:18:33.043048494Z"
+    dependencies:
+    - name: sealed-secrets-manager
+      repository: https://komailo.github.io/helm-charts
+      version: 0.3.0
+    description: sealed-secrets-manager for PostgreSQL
+    digest: e6e44956b887ff9249c1cf9604167f2f6ac068ccf445dbe826b8053435bef92b
+    maintainers:
+    - name: komailo
+      url: https://github.com/komailo/helm-charts
+    name: postgresql
+    sources:
+    - https://github.com/komailo/helm-charts
+    type: application
+    urls:
+    - https://github.com/komailo/helm-charts/releases/download/postgresql-0.5.0/postgresql-0.5.0.tgz
+    version: 0.5.0
   sealed-secrets:
   - apiVersion: v2
     created: "2026-12-11T14:23:19.932973025Z"
@@ -4110,4 +4186,4 @@ entries:
     urls:
     - https://github.com/komailo/helm-charts/releases/download/whoami-0.1.0/whoami-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-23T03:42:31.709571561Z"
+generated: "2026-12-30T17:18:33.043524054Z"
