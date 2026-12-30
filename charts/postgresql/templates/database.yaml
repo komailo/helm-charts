@@ -21,9 +21,16 @@
 {{- fail "set postgresMajor to 17 or 18" }}
 {{- end }}
 {{- $backup := printf "%s-backup-s3" $name }}
-{{- $login := printf "%s-app-login" $name }}
+{{- $bootstrap := $db.bootstrap | default dict }}
+{{- $database := $bootstrap.database | default "bootstrap" }}
+{{- $owner := $bootstrap.owner | default $database }}
+{{- range $identifier := list $database $owner }}
+{{- if not (regexMatch "^[a-z][a-z0-9_]{0,62}$" $identifier) }}
+{{- fail "bootstrap names must be lowercase SQL identifiers" }}
+{{- end }}
+{{- end }}
 {{- $s3Keys := list "AWS_ACCESS_KEY_ID" "AWS_SECRET_ACCESS_KEY" "AWS_DEFAULT_REGION" }}
-{{- $required := dict $backup $s3Keys $login (list "username" "password") }}
+{{- $required := dict $backup $s3Keys }}
 {{- $stores := dict "archive" (dict "name" $name "secret" $backup) }}
 {{- with $db.recovery }}
 {{- $source := required "set recovery.sourceName" .sourceName }}
@@ -126,10 +133,13 @@ spec:
     {{- else }}
     initdb:
     {{- end }}
-      database: {{ (get ($db.recovery | default dict) "sourceName") | default $name }}
-      owner: app
-      secret:
-        name: {{ $login }}
+      database: {{ $database | quote }}
+      owner: {{ $owner | quote }}
+      {{- if not $db.recovery }}
+      postInitApplicationSQL:
+        - 'ALTER ROLE "{{ $owner }}" NOLOGIN PASSWORD NULL'
+        - 'ALTER DATABASE "{{ $database }}" ALLOW_CONNECTIONS false'
+      {{- end }}
   {{- with $db.recovery }}
   externalClusters:
     - name: {{ $name }}-source
@@ -141,10 +151,9 @@ spec:
   {{- end }}
   managed:
     roles:
-      - name: app
-        login: true
-        passwordSecret:
-          name: {{ $login }}
+      - name: {{ $owner | quote }}
+        login: false
+        disablePassword: true
   plugins:
     - name: barman-cloud.cloudnative-pg.io
       isWALArchiver: true

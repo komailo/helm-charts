@@ -24,10 +24,14 @@ Use the [Barman installation guide](https://cloudnative-pg.io/plugin-barman-clou
 | `clusters[].enabled` | false | Create this cluster and its backup schedule |
 | `clusters[].postgresMajor` | required | 17 or 18, using the CNPG standard Trixie image |
 | `clusters[].storageClass`, `clusters[].size` | required | Data volume |
+| `clusters[].bootstrap.database` | bootstrap | Initial database with connections disabled |
+| `clusters[].bootstrap.owner` | database name | Owner with no login or password |
 | `clusters[].recovery` | unset | New cluster only. Set sourceName and optional targetTime |
 | `sealed-secrets-manager.secrets` | [] | Per-cluster sealed credentials |
 
-Each cluster uses `s3://postgres-backups-<name>/<name>/` and its own `<name>-backup-s3` and `<name>-app-login` Secrets. Recovery also needs `<name>-source-s3` for read access to the source bucket. Keep names stable after creation.
+Each cluster uses `s3://postgres-backups-<name>/<name>/` and its own `<name>-backup-s3` Secret. Recovery also needs `<name>-source-s3` for read access to the source bucket. Keep names stable after creation.
+
+CloudNativePG initializes one application database. The chart disables connections to it and sets its owner to NOLOGIN with a null password. CloudNativePG can generate a bootstrap Secret internally. Apps use independent Database and DatabaseRole resources. For recovery, use the source bootstrap names. The restored database retains its original connection settings.
 
 ## Backup limits
 

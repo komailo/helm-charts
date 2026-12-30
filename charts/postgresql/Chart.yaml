@@ -2,7 +2,7 @@ apiVersion: v2
 name: postgresql
 description: sealed-secrets-manager for PostgreSQL
 type: application
-version: 0.5.0
+version: 0.6.0
 maintainers:
   - name: komailo
     url: https://github.com/komailo/helm-charts

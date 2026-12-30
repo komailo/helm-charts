@@ -2,6 +2,7 @@
 clusterName: ""
 endpoint: ""
 # Each entry sets name, enabled, postgresMajor, storageClass and size.
+# Optional bootstrap.database and bootstrap.owner name the isolated bootstrap database and role.
 # For recovery, set recovery.sourceName and optionally recovery.targetTime.
 clusters: []
 sealed-secrets-manager:
