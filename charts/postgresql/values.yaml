@@ -1,0 +1,8 @@
+# Kubernetes target supplied by Argo CD.
+clusterName: ""
+endpoint: ""
+# Each entry sets name, enabled, postgresMajor, storageClass and size.
+# For recovery, set recovery.sourceName and optionally recovery.targetTime.
+clusters: []
+sealed-secrets-manager:
+  secrets: []

@@ -125,6 +125,8 @@ tasks:
         if [ ! -f "$HELM_REPOSITORY_CONFIG" ]; then
           helm repo add komailo https://komailo.github.io/helm-charts
           if [ "$family" != app ]; then
+            helm repo add cnpg https://cloudnative-pg.github.io/charts
+            helm repo add jetstack https://charts.jetstack.io
             helm repo add argo https://argoproj.github.io/argo-helm
             helm repo add metrics https://kubernetes-sigs.github.io/metrics-server/
             helm repo add sealed https://bitnami.github.io/sealed-secrets

@@ -1,0 +1,14 @@
+apiVersion: v2
+name: cnpg-operator
+description: cloudnative-pg for PostgreSQL
+type: application
+version: 0.1.0
+maintainers:
+  - name: komailo
+    url: https://github.com/komailo/helm-charts
+sources:
+  - https://github.com/komailo/helm-charts
+dependencies:
+  - name: cloudnative-pg
+    version: "0.30.0"
+    repository: https://cloudnative-pg.github.io/charts

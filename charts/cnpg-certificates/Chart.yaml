@@ -1,0 +1,14 @@
+apiVersion: v2
+name: cnpg-certificates
+description: cert-manager for PostgreSQL
+type: application
+version: 0.1.0
+maintainers:
+  - name: komailo
+    url: https://github.com/komailo/helm-charts
+sources:
+  - https://github.com/komailo/helm-charts
+dependencies:
+  - name: cert-manager
+    version: "v1.22.0"
+    repository: https://charts.jetstack.io

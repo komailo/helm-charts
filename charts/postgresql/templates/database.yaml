@@ -1,0 +1,172 @@
+{{- if .Values.clusters }}
+{{- $sites := dict "ott-production-1" "ott-production-1a" "oci-production-1" "oci-production-1" }}
+{{- $site := required "set clusterName to the target Kubernetes cluster" (get $sites .Values.clusterName) }}
+{{- $endpoint := required "set endpoint" .Values.endpoint }}
+{{- if not (regexMatch "^https://[a-zA-Z0-9.-]+(:[0-9]+)?$" $endpoint) }}
+{{- fail "use an HTTPS S3 endpoint without a path" }}
+{{- end }}
+{{- $seen := dict }}
+{{- range $db := .Values.clusters }}
+{{- $name := required "set clusters[].name" $db.name }}
+{{- if not (regexMatch (printf "^%s-db[1-9][0-9]{0,5}$" $site) $name) }}
+{{- fail (printf "use %s-db<number> for the cluster name" $site) }}
+{{- end }}
+{{- if hasKey $seen $name }}
+{{- fail (printf "duplicate PostgreSQL cluster %s" $name) }}
+{{- end }}
+{{- $_ := set $seen $name true }}
+{{- if $db.enabled }}
+{{- $major := toString $db.postgresMajor }}
+{{- if not (has $major (list "17" "18")) }}
+{{- fail "set postgresMajor to 17 or 18" }}
+{{- end }}
+{{- $backup := printf "%s-backup-s3" $name }}
+{{- $login := printf "%s-app-login" $name }}
+{{- $s3Keys := list "AWS_ACCESS_KEY_ID" "AWS_SECRET_ACCESS_KEY" "AWS_DEFAULT_REGION" }}
+{{- $required := dict $backup $s3Keys $login (list "username" "password") }}
+{{- $stores := dict "archive" (dict "name" $name "secret" $backup) }}
+{{- with $db.recovery }}
+{{- $source := required "set recovery.sourceName" .sourceName }}
+{{- if or (eq $source $name) (not (regexMatch "^(ott-production-1a|oci-production-1)-db[1-9][0-9]*$" $source)) }}
+{{- fail "use a different source cluster name for recovery" }}
+{{- end }}
+{{- $sourceSecret := printf "%s-source-s3" $name }}
+{{- $_ := set $required $sourceSecret $s3Keys }}
+{{- $_ := set $stores "source" (dict "name" $source "secret" $sourceSecret) }}
+{{- end }}
+{{- range $secret := index $.Values "sealed-secrets-manager" "secrets" }}
+{{- if eq ($secret.namespace | default $.Release.Namespace) $.Release.Namespace }}
+{{- range $key := get $required $secret.name | default (list) }}
+{{- if not (regexMatch "^[A-Za-z0-9+/]{100,}={0,2}$" (get $secret.encryptedData $key)) }}
+{{- fail (printf "seal %s/%s first" $secret.name $key) }}
+{{- end }}
+{{- end }}
+{{- $_ := unset $required $secret.name }}
+{{- end }}
+{{- end }}
+{{- if $required }}
+{{- fail (printf "missing sealed secrets: %s" (keys $required | join ", ")) }}
+{{- end }}
+{{- range $store, $config := $stores }}
+---
+apiVersion: barmancloud.cnpg.io/v1
+kind: ObjectStore
+metadata:
+  name: {{ $name }}-{{ $store }}
+  annotations:
+    argocd.argoproj.io/sync-wave: "1"
+spec:
+  configuration:
+    destinationPath: {{ printf "s3://postgres-backups-%s/" $config.name | quote }}
+    endpointURL: {{ $endpoint | quote }}
+    s3AddressingStyle: path
+    s3Credentials:
+      accessKeyId:
+        name: {{ $config.secret }}
+        key: AWS_ACCESS_KEY_ID
+      secretAccessKey:
+        name: {{ $config.secret }}
+        key: AWS_SECRET_ACCESS_KEY
+      region:
+        name: {{ $config.secret }}
+        key: AWS_DEFAULT_REGION
+    wal:
+      compression: gzip
+    data:
+      compression: gzip
+      jobs: 1
+  {{- if eq $store "archive" }}
+  retentionPolicy: 14d
+  {{- end }}
+  instanceSidecarConfiguration:
+    resources:
+      requests:
+        cpu: 50m
+        memory: 128Mi
+      limits:
+        cpu: "1"
+        memory: 512Mi
+{{- end }}
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: {{ $name }}
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+    argocd.argoproj.io/sync-options: Prune=false,Delete=false
+spec:
+  imageName: {{ printf "ghcr.io/cloudnative-pg/postgresql:%s-standard-trixie" $major | quote }}
+  instances: 1
+  storage:
+    storageClass: {{ (required "set storageClass" $db.storageClass) | quote }}
+    size: {{ (required "set size" $db.size) | quote }}
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      cpu: "1"
+      memory: 1Gi
+  postgresql:
+    parameters:
+      shared_buffers: "256MB"
+      work_mem: "4MB"
+      max_connections: "40"
+      maintenance_work_mem: "64MB"
+      archive_timeout: "5min"
+  bootstrap:
+    {{- if $db.recovery }}
+    recovery:
+      source: {{ $name }}-source
+      {{- with $db.recovery.targetTime }}
+      recoveryTarget:
+        targetTime: {{ . | quote }}
+      {{- end }}
+    {{- else }}
+    initdb:
+    {{- end }}
+      database: {{ (get ($db.recovery | default dict) "sourceName") | default $name }}
+      owner: app
+      secret:
+        name: {{ $login }}
+  {{- with $db.recovery }}
+  externalClusters:
+    - name: {{ $name }}-source
+      plugin:
+        name: barman-cloud.cloudnative-pg.io
+        parameters:
+          barmanObjectName: {{ $name }}-source
+          serverName: {{ .sourceName | quote }}
+  {{- end }}
+  managed:
+    roles:
+      - name: app
+        login: true
+        passwordSecret:
+          name: {{ $login }}
+  plugins:
+    - name: barman-cloud.cloudnative-pg.io
+      isWALArchiver: true
+      parameters:
+        barmanObjectName: {{ $name }}-archive
+        serverName: {{ $name | quote }}
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: ScheduledBackup
+metadata:
+  name: {{ $name }}-daily
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+spec:
+  cluster:
+    name: {{ $name }}
+  schedule: "0 0 1 * * *"
+  immediate: true
+  backupOwnerReference: self
+  method: plugin
+  pluginConfiguration:
+    name: barman-cloud.cloudnative-pg.io
+{{- end }}
+{{- end }}
+{{- end }}
