@@ -1,6 +1,6 @@
 # Repository Guidelines
 
-Make chart changes and open pull requests in `komailo/mono` under `infra/helm/helm-charts`.
+Make chart changes and open pull requests in `komailo/mono` under `infra/helm/charts`.
 The publish workflow copies this subtree to the public release repository. [komailo/helm-charts](https://github.com/komailo/helm-charts)
 
 ## Project Structure & Module Organization
@@ -14,7 +14,7 @@ YAML stays two-space indented with lowercase `kebab-case` resource names mirrori
 
 ## Testing Guidelines
 Initialize the local-path-provisioner [submodule](../../k8s-manifests/argo-workflows/ott-production-1/helm-charts-publish/README.md).
-From the root, run `task infra:helm:helm-charts:ci` with Helm 4.3.1.
+From the root, run `task infra:helm:charts:ci` with Helm 4.3.1.
 Review `.task-tmp/diff/manifests.diff` in this directory. Set `BASE_REF` and `HEAD_REF` to compare two commits. The defaults are `origin/main` and `HEAD`.
 
 Add smoke tests under `templates/tests/` when charts support `helm test`. When editing a chart, rerun `ct list-changed --config .github/configs/ct-lint.yaml` to confirm the test matrix and execute the corresponding `ct lint`/`ct install` steps locally. Capture helm output or screenshots for anything affecting rendered manifests or dashboards, and summarize that evidence in the PR description.

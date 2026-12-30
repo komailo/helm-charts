@@ -85,15 +85,25 @@ tasks:
           app=helm-app-chart
           depth=1
         fi
-        git -C ../../.. archive --format=tar --output="$DEST/source.tar" "$REF" -- "$root/helm-charts" "$root/helm-values" "$root/$app"
+        charts=charts
+        values=values
+        if ! git cat-file -e "$REF:$root/$charts"; then
+          charts=helm-charts
+          values=helm-values
+        fi
+        git -C ../../.. archive --format=tar --output="$DEST/source.tar" "$REF" -- "$root/$charts" "$root/$values" "$root/$app"
         mkdir -p "$DEST/infra"
         tar -xf "$DEST/source.tar" -C "$DEST/infra" --strip-components="$depth"
         if [ "$app" = helm-app-chart ]; then
           mv "$DEST/infra/helm-app-chart" "$DEST/infra/app-charts"
         fi
+        if [ "$charts" = helm-charts ]; then
+          mv "$DEST/infra/$charts" "$DEST/infra/charts"
+          mv "$DEST/infra/$values" "$DEST/infra/values"
+        fi
         if [ "{{.FAMILY}}" = app ]; then exit 0; fi
-        submodule=helm-charts/charts/local-path-provisioner/deps/local-path-provisioner-src
-        revision=$(git rev-parse "$REF:$root/$submodule")
+        submodule=charts/charts/local-path-provisioner/deps/local-path-provisioner-src
+        revision=$(git rev-parse "$REF:$root/$charts/${submodule#charts/}")
         if ! git -C "../$submodule" cat-file -e "$revision"; then
           git -C "../$submodule" fetch origin "$revision"
         fi
@@ -121,10 +131,10 @@ tasks:
           fi
         fi
         mkdir -p "$out/defaults"
-        for chart in "$source"/helm-charts/charts/* "$source"/app-charts/*; do
+        for chart in "$source"/charts/charts/* "$source"/app-charts/*; do
           [ -f "$chart/Chart.yaml" ] || continue
           case "$family:$chart" in
-            app:*/helm-charts/*|wrappers:*/app-charts/*) continue ;;
+            app:*/charts/*|wrappers:*/app-charts/*) continue ;;
           esac
           name=${chart##*/}
           helm dependency update "$chart" --skip-refresh
@@ -136,7 +146,7 @@ tasks:
         done
 
         count=0
-        for group in "$source"/helm-values/*; do
+        for group in "$source"/values/*; do
           [ -d "$group" ] || continue
           name=${group##*/}
           case "$name" in
@@ -147,7 +157,7 @@ tasks:
               ;;
             *)
               [ "$family" != app ] || continue
-              chart="$source/helm-charts/charts/$name"
+              chart="$source/charts/charts/$name"
               ;;
           esac
           for values in "$group"/*.yaml "$group"/*/*.yaml "$group"/.common.yaml; do
@@ -180,7 +190,7 @@ tasks:
               argocd) release=${file%.yaml} ;;
               arc-controller) namespace=arc-system ;;
             esac
-            relative=${values#"$source/helm-values/"}
+            relative=${values#"$source/values/"}
             if [ "$name" = app-chart ]; then relative="app-charts/${relative#app-chart/}"; fi
             echo "Rendering $relative with ${chart##*/}"
             mkdir -p "$out/${relative%/*}"
