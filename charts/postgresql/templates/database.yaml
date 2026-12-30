@@ -138,7 +138,6 @@ spec:
       {{- if not $db.recovery }}
       postInitApplicationSQL:
         - 'ALTER ROLE "{{ $owner }}" NOLOGIN PASSWORD NULL'
-        - 'ALTER DATABASE "{{ $database }}" ALLOW_CONNECTIONS false'
       {{- end }}
   {{- with $db.recovery }}
   externalClusters:
@@ -160,6 +159,20 @@ spec:
       parameters:
         barmanObjectName: {{ $name }}-archive
         serverName: {{ $name | quote }}
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Database
+metadata:
+  name: {{ $name }}-bootstrap
+  annotations:
+    argocd.argoproj.io/sync-wave: "3"
+spec:
+  cluster:
+    name: {{ $name }}
+  name: {{ $database | quote }}
+  owner: {{ $owner | quote }}
+  allowConnections: false
+  databaseReclaimPolicy: retain
 ---
 apiVersion: postgresql.cnpg.io/v1
 kind: ScheduledBackup

@@ -31,7 +31,7 @@ Use the [Barman installation guide](https://cloudnative-pg.io/plugin-barman-clou
 
 Each cluster uses `s3://postgres-backups-<name>/<name>/` and its own `<name>-backup-s3` Secret. Recovery also needs `<name>-source-s3` for read access to the source bucket. Keep names stable after creation.
 
-CloudNativePG initializes one application database. The chart disables connections to it and sets its owner to NOLOGIN with a null password. CloudNativePG can generate a bootstrap Secret internally. Apps use independent Database and DatabaseRole resources. For recovery, use the source bootstrap names. The restored database retains its original connection settings.
+CloudNativePG initializes one application database. The chart sets its owner to NOLOGIN with a null password. After initialization, a Database resource sets allowConnections to false. PostgreSQL rejects this change from a session connected to the target database. CloudNativePG can generate a bootstrap Secret internally. Apps use independent Database and DatabaseRole resources. For recovery, use the source bootstrap names. The Database resource also enforces the restriction after recovery.
 
 ## Backup limits
 
