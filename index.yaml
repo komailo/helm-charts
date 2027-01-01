@@ -1276,6 +1276,25 @@ entries:
     version: 0.1.0
   cloudflare-tunnel-remote:
   - apiVersion: v2
+    created: "2027-01-01T04:42:32.043038015Z"
+    dependencies:
+    - name: sealed-secrets-manager
+      repository: https://komailo.github.io/helm-charts
+      version: 0.3.0
+    description: Deploy a remotely managed Cloudflare Tunnel
+    digest: b14a92d9308be4a49f4f992aacf18d892d0c0f531e03e1990c7274fbfdf0592e
+    maintainers:
+    - name: komailo
+      url: https://github.com/komailo/helm-charts
+    name: cloudflare-tunnel-remote
+    sources:
+    - https://github.com/komailo/helm-charts
+    - https://github.com/cloudflare/helm-charts
+    type: application
+    urls:
+    - https://github.com/komailo/helm-charts/releases/download/cloudflare-tunnel-remote-3.0.2/cloudflare-tunnel-remote-3.0.2.tgz
+    version: 3.0.2
+  - apiVersion: v2
     created: "2026-12-17T05:55:03.99941325Z"
     dependencies:
     - name: sealed-secrets-manager
@@ -4222,4 +4241,4 @@ entries:
     urls:
     - https://github.com/komailo/helm-charts/releases/download/whoami-0.1.0/whoami-0.1.0.tgz
     version: 0.1.0
-generated: "2026-12-30T18:20:19.207033923Z"
+generated: "2027-01-01T04:42:32.043242275Z"
