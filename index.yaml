@@ -120,6 +120,29 @@ entries:
     version: 0.1.0
   argo-workflows:
   - apiVersion: v2
+    created: "2027-01-01T14:59:59.904940629Z"
+    dependencies:
+    - condition: argo-workflows.enabled
+      name: argo-workflows
+      repository: https://argoproj.github.io/argo-helm
+      version: 2.0.23
+    - name: sealed-secrets-manager
+      repository: https://komailo.github.io/helm-charts
+      version: 0.3.0
+    description: A Helm chart with Argo Workflows as a subchart
+    digest: 0ec817217014f8ba2d5a9040d5142ce4c2e34cf4391bbbf47f4adb5c8db38e46
+    maintainers:
+    - name: komailo
+      url: https://github.com/komailo/helm-charts
+    name: argo-workflows
+    sources:
+    - https://github.com/komailo/helm-charts
+    - https://github.com/argoproj/argo-workflows
+    type: application
+    urls:
+    - https://github.com/komailo/helm-charts/releases/download/argo-workflows-2.0.2/argo-workflows-2.0.2.tgz
+    version: 2.0.2
+  - apiVersion: v2
     created: "2026-12-17T05:54:03.652024359Z"
     dependencies:
     - condition: argo-workflows.enabled
@@ -4265,4 +4288,4 @@ entries:
     urls:
     - https://github.com/komailo/helm-charts/releases/download/whoami-0.1.0/whoami-0.1.0.tgz
     version: 0.1.0
-generated: "2027-01-01T05:11:16.692544907Z"
+generated: "2027-01-01T14:59:59.905164733Z"
